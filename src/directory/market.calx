@@ -1,0 +1,286 @@
+module directory.market
+
+import plugin.bundle.{read_bundle_bytes}
+import plugin.directory_review.{submission}
+import std.bytes.{from_base64}
+import std.json.{Json, parse}
+import std.json.schema.{Draft, Validator}
+import std.sqlite.{Database, SqliteError, Value}
+import std.url.{Url}
+
+pub enum Problem {
+    Invalid(String)
+    Database
+}
+
+impl From<SqliteError> for Problem {
+    fn from(value: own SqliteError) -> Problem {
+        eprintln("Marketplace database: {value.code}")
+        return Problem.Database
+    }
+}
+
+pub fn message(problem: Problem) -> String {
+    return match problem {
+        Problem.Invalid(reason) => reason.copy(),
+        Problem.Database => String("Storage unavailable."),
+    }
+}
+
+pub fn field(data: Json, key: String) -> String {
+    return (data.get(key) ?? Json.Null).as_str() ?? String()
+}
+
+pub fn setup(db: Database) ! SqliteError {
+    try db.execute_script(#"
+        PRAGMA foreign_keys = ON;
+        CREATE TABLE IF NOT EXISTS projects(
+            id TEXT PRIMARY KEY, owner TEXT NOT NULL, revision INTEGER NOT NULL, listing TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS releases(
+            sha TEXT PRIMARY KEY, project TEXT NOT NULL REFERENCES projects(id), version TEXT NOT NULL,
+            bundle BLOB NOT NULL, snapshot TEXT NOT NULL, notes TEXT NOT NULL, manifest TEXT NOT NULL,
+            submitted TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, state TEXT NOT NULL DEFAULT 'pending',
+            feedback TEXT NOT NULL DEFAULT '', decided TEXT);
+        CREATE TABLE IF NOT EXISTS events(
+            seq INTEGER PRIMARY KEY, owner TEXT NOT NULL, project TEXT NOT NULL, type TEXT NOT NULL,
+            created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, detail TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS hooks(
+            id INTEGER PRIMARY KEY, name TEXT NOT NULL, url TEXT NOT NULL UNIQUE,
+            filters TEXT NOT NULL, enabled INTEGER NOT NULL DEFAULT 1);
+        CREATE TABLE IF NOT EXISTS deliveries(
+            hook INTEGER REFERENCES hooks(id), event INTEGER REFERENCES events(seq),
+            attempts INTEGER DEFAULT 0, due INTEGER DEFAULT 0, status INTEGER, PRIMARY KEY(hook,event));
+        CREATE INDEX IF NOT EXISTS delivery_due ON deliveries(due);
+        CREATE VIEW IF NOT EXISTS event_feed AS SELECT seq, owner, project,
+            json_object('id',seq,'type',type,'creator',owner,'project',project,
+                'created',created,'data',json(detail)) AS body FROM events;
+        CREATE VIEW IF NOT EXISTS release_feed AS SELECT r.rowid AS seq,p.owner,r.project,r.sha,r.state,
+            json_object('project',r.project,'version',r.version,'sha256',r.sha,'size',length(r.bundle),
+                'submitted',r.submitted,'state',r.state,'decided',r.decided,'feedback',r.feedback,
+                'notes',r.notes,'listing',json(r.snapshot),'manifest',r.manifest) AS body
+            FROM releases r JOIN projects p ON r.project=p.id;
+        CREATE TRIGGER IF NOT EXISTS enqueue AFTER INSERT ON events BEGIN
+            INSERT INTO deliveries(hook,event) SELECT id,new.seq FROM hooks
+            WHERE enabled AND EXISTS(SELECT 1 FROM json_each(filters) WHERE value=new.type);
+        END;
+    "#)
+}
+
+fn definition(name: str, description: str, properties: String, required: String = "[]") -> String {
+    return #"{"name":"#{name}","description":"#{description}","inputSchema":{"type":"object","additionalProperties":false,"properties":{#{properties}},"required":#{required}}}"#
+}
+
+pub fn tools() -> Json {
+    let id = #""project":{"type":"string","pattern":"^[a-z][a-z0-9_-]{0,63}$","description":"Exact plugin.toml id"}"#
+    let digest = #""sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}"#
+    let listing = #"
+        "name":{"type":"string","minLength":1,"maxLength":100},
+        "summary":{"type":"string","minLength":1,"maxLength":240},
+        "description":{"type":"string","maxLength":65536},
+        "tags":{"type":"array","items":{"type":"string","minLength":1,"maxLength":48},"maxItems":50},
+        "category":{"type":"string","maxLength":64},
+        "repository":{"type":["string","null"],"pattern":"^https://github\\.com/[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+$","description":"Optional public repository. Send null to remove it."},
+        "upstream":{"type":"string","pattern":"^https://.+"},
+        "license":{"type":"string","maxLength":256},
+        "authors":{"type":"string","maxLength":512}
+        "#
+    let revision = #""revision":{"type":"integer","minimum":1,"maximum":2147483647,"description":"Current listing revision from get_project"}"#
+    let definitions = [
+        definition("list_projects","List your plugins and Mod Ports with current revisions.", ""),
+        definition("get_project","Get your current listing and revision.", id, #"["project"]"#),
+        definition("create_project","Create a private plugin or port listing. Ports need upstream, authors and license.",
+            #"#{id},#{listing},"kind":{"enum":["plugin","port"]}"#, #"["project","name","summary","kind"]"#),
+        definition("update_project","Patch only the supplied fields of your listing. Refresh on revision conflict.",
+            "{id},{revision},{listing}", #"["project","revision"]"#),
+        definition("upload_release","Submit a built .calcite archive for manual approval. Version and digest come from the archive. Identical retries return the existing decision.",
+            #"#{id},#{revision},"notes":{"type":"string","maxLength":8192},"bundle":{"type":"string","minLength":1,"maxLength":22369624,"description":"Base64 archive, max 16 MiB decoded"}"#,
+            #"["project","revision","bundle"]"#),
+        definition("list_releases","List your submissions and review feedback, optionally for one project.", id),
+        definition("get_release","Inspect the submitted manifest, listing snapshot and review decision.", digest, #"["sha256"]"#),
+        definition("list_events","Read up to 100 events after an exclusive cursor. Pass the last id as after to resume.",
+            #"#{id},"after":{"type":"integer","minimum":0,"maximum":9007199254740991}"#),
+    ]
+    return parse("[{definitions.join(",")}]")!
+}
+
+pub fn rows(db: Database, sql: String, params: List<Value> = []) -> Json ! Problem {
+    var result = List<Json>()
+    for row in try db.query(sql, params) {
+        result.push(parse(row[0].as_text()!)!)
+    }
+    return Json.Array(result)
+}
+
+fn event(db: Database, owner: String, project: String, kind: String, data: String) ! Problem {
+    _ = try db.execute("INSERT INTO events(owner,project,type,detail) VALUES(?,?,?,?)",
+        [Value.Text(owner.copy()), Value.Text(project.copy()), Value.Text(kind.copy()), Value.Text(data.copy())])
+}
+
+fn release(db: Database, owner: String, sha: String) -> Json ! Problem {
+    let found = try rows(db, "SELECT body FROM release_feed WHERE sha=? AND owner=?", [Value.Text(sha.copy()), Value.Text(owner.copy())])
+    let result = found.at(0) else fail Problem.Invalid("Release not found.")
+    return result
+}
+
+fn upload(db: Database, owner: String, args: Json, snapshot: String) -> Json ! Problem {
+    let project = field(args,"project")
+    let bytes = from_base64(field(args,"bundle")) else fail Problem.Invalid("Expected a base64 .calcite archive.")
+    if bytes.len() > 16777216 { fail Problem.Invalid("Archive exceeds 16 MiB.") }
+    let bundle = match read_bundle_bytes("upload.calcite", bytes.copy(), 67108864) {
+        ok(value) => value,
+        err(_) => fail Problem.Invalid("Invalid .calcite archive or expansion over 64 MiB."),
+    }
+    let key = submission(bundle) else fail Problem.Invalid("Invalid plugin.toml.")
+    if key.id != project or bundle.build_entries.is_empty() {
+        fail Problem.Invalid("Include a build and match the manifest id to the project.")
+    }
+    var version = Validator.new(parse(#"{"type":"string","maxLength":128,"pattern":"^[0-9]+(\\.[0-9]+){0,2}(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?(\\+[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"}"#)!,Draft.Draft202012)
+    if not version.is_valid(Json.Str(key.version.copy()))! { fail Problem.Invalid("Use a directory version such as 1.0.0 without a v prefix.") }
+    let previous = try db.query_one("SELECT 1 FROM releases WHERE project=? LIMIT 1",[Value.Text(project.copy())])
+    let size = bytes.len()
+    let added = try db.execute("INSERT INTO releases(sha,project,version,bundle,snapshot,notes,manifest) VALUES(?,?,?,?,?,?,?) ON CONFLICT(sha) DO NOTHING",
+        [Value.Text(key.sha256.copy()), Value.Text(project.copy()), Value.Text(key.version.copy()), Value.Blob(bytes),
+        Value.Text(snapshot.copy()), Value.Text(field(args,"notes")), Value.Text(bundle.manifest.copy()!)])
+    if added == 1 {
+        let detail = #"{"version":#{Json.Str(key.version.copy())},"sha256":"#{key.sha256}","size":#{size}}"#
+        let kind: String = if previous == none { "release.created" } else { "release.updated" }
+        try event(db,owner,project,kind,detail)
+        try event(db,owner,project,"review.requested",detail)
+    }
+    return try release(db,owner,key.sha256)
+}
+
+fn creator(db: Database, owner: String, name: String, args: Json) -> Json ! Problem {
+    let project = field(args,"project")
+    let filter: List<Value> = [Value.Text(owner.copy()),Value.Text(project.copy()),Value.Text(project.copy())]
+    if name == "list_events" {
+        let after = (args.get("after") ?? Json.Int(0)).as_i64()!
+        var params = filter.copy()
+        params.push(Value.Int(after))
+        return try rows(db,"SELECT body FROM event_feed WHERE owner=? AND (?='' OR project=?) AND seq>? ORDER BY seq LIMIT 100",params)
+    }
+    if name == "list_releases" {
+        return try rows(db,"SELECT body FROM release_feed WHERE owner=? AND (?='' OR project=?) ORDER BY seq DESC",filter)
+    }
+    if name == "get_release" { return try release(db,owner,field(args,"sha256")) }
+    let sql = "SELECT json_set(listing,'$.revision',revision) FROM projects WHERE owner=? AND (?='' OR id=?) ORDER BY id"
+    let projects = try rows(db,sql,filter)
+    if name == "list_projects" { return projects }
+    let creating = name == "create_project"
+    let current = projects.at(0) ?? parse(#"{}"#)!
+    if not creating and current.len() == 0 { fail Problem.Invalid("Project not found.") }
+    if name == "get_project" { return current }
+    if not creating and args.get("revision") != current.get("revision") {
+        fail Problem.Invalid("Listing changed. Read the current revision and retry.")
+    }
+    if name == "upload_release" { return try upload(db,owner,args,"{current}") }
+    let row = (try db.query_one("SELECT json_remove(json_patch(?,?),'$.revision')",[Value.Text("{current}"),Value.Text("{args}")]))!
+    let listing = row[0].as_text()!
+    let obj = parse(listing.copy())!
+    if field(obj,"name").trim() == "" or field(obj,"summary").trim() == "" { fail Problem.Invalid("Name and summary are required.") }
+    if field(obj,"kind") == "port" and (field(obj,"upstream") == "" or field(obj,"license").trim() == "" or field(obj,"authors").trim() == "") {
+        fail Problem.Invalid("Provide the original project URL, authors and license or permission basis.")
+    }
+    if creating {
+        let added = try db.execute("INSERT INTO projects VALUES(?,?,1,?) ON CONFLICT(id) DO NOTHING",
+            [Value.Text(project.copy()),Value.Text(owner.copy()),Value.Text(listing)])
+        if added == 0 { fail Problem.Invalid("Project ID unavailable.") }
+    } else {
+        if args.len() < 3 { fail Problem.Invalid("Supply listing changes.") }
+        _ = try db.execute("UPDATE projects SET revision=revision+1,listing=? WHERE id=? AND owner=?",
+            [Value.Text(listing),Value.Text(project.copy()),Value.Text(owner.copy())])
+    }
+    let result = try creator(db,owner,"get_project",args)
+    let action: String = if creating { "project.created" } else { "project.updated" }
+    try event(db,owner,project,action,#"{"revision":#{result.get("revision")!},"kind":#{result.get("kind")!}}"#)
+    return result
+}
+
+pub fn admin(db: Database, name: String, args: Json) -> Json ! Problem {
+    if name == "overview" {
+        let reviews = try rows(db,"SELECT json_set(body,'$.creator',owner) FROM release_feed ORDER BY state='pending' DESC, seq DESC LIMIT 100")
+        let events = try rows(db,"SELECT body FROM event_feed ORDER BY seq DESC LIMIT 100")
+        let hooks = try rows(db,"SELECT json_object('id',id,'name',name,'filters',json(filters),'enabled',enabled) FROM hooks")
+        let deliveries = try rows(db,#"
+            SELECT json_object('hook',h.name,'hookId',h.id,'event',d.event,'type',e.type,'status',d.status,'attempts',d.attempts,'due',d.due)
+            FROM deliveries d JOIN hooks h ON d.hook=h.id JOIN events e ON e.seq=d.event ORDER BY d.event DESC LIMIT 100
+            "#)
+        return parse(#"{"reviews":#{reviews},"events":#{events},"hooks":#{hooks},"deliveries":#{deliveries}}"#)!
+    }
+    if name == "decide" {
+        let state = field(args,"state")
+        let project = field(args,"project")
+        let sha = field(args,"sha256")
+        let version = field(args,"version")
+        let feedback = field(args,"feedback")
+        if (state != "approved" and state != "rejected") or feedback.len() > 4096 { fail Problem.Invalid("Invalid review.") }
+        let row = try db.query_one("SELECT owner FROM projects WHERE id=?",[Value.Text(project.copy())]) else fail Problem.Invalid("Unknown project.")
+        let owner = row[0].as_text()!
+        let changed = try db.execute("UPDATE releases SET state=?,feedback=?,decided=CURRENT_TIMESTAMP WHERE project=? AND version=? AND sha=? AND state='pending'",
+            [Value.Text(state.copy()),Value.Text(feedback),Value.Text(project.copy()),Value.Text(version.copy()),Value.Text(sha.copy())])
+        if changed != 1 { fail Problem.Invalid("No pending review matches this exact release.") }
+        try event(db,owner,project,"review.{state}",#"{"version":#{Json.Str(version)},"sha256":#{Json.Str(sha.copy())}}"#)
+        return try release(db,owner,sha)
+    }
+    if name == "add_hook" {
+        let label = field(args,"name").trim()
+        let endpoint = field(args,"url")
+        let url = match Url.parse(endpoint.copy()) {
+            ok(parsed) => parsed,
+            err(_) => fail Problem.Invalid("Invalid URL."),
+        }
+        if label == "" or label.len()>80 or url.scheme!="https" or (url.host ?? "")=="" or url.user!=none or url.fragment!=none {
+            fail Problem.Invalid("Enter a name and HTTPS destination without credentials or a fragment.")
+        }
+        let filters = args.get("filters") ?? Json.Null
+        if let Json.Array(values) = filters {
+            if values.is_empty() { fail Problem.Invalid("Select events.") }
+            let allowed: List<String> = ["project.created","project.updated","release.created","release.updated","review.requested","review.approved","review.rejected"]
+            for item in values {
+                if not allowed.contains(item.as_str() ?? "") {
+                    fail Problem.Invalid("Unknown event.")
+                }
+            }
+        } else { fail Problem.Invalid("Select events.") }
+        _ = try db.execute("INSERT INTO hooks(name,url,filters) VALUES(?,?,?) ON CONFLICT(url) DO UPDATE SET name=excluded.name,filters=excluded.filters,enabled=1",
+            [Value.Text(label),Value.Text(endpoint),Value.Text("{filters}")])
+    } else if name == "toggle_hook" {
+        _ = try db.execute("UPDATE hooks SET enabled=1-enabled WHERE id=?", [Value.Int((args.get("id") ?? Json.Null).as_i64() ?? -1)])
+    } else if name == "retry" {
+        _ = try db.execute("UPDATE deliveries SET due=0,attempts=0,status=NULL WHERE hook=? AND event=? AND due IS NULL AND status NOT BETWEEN 200 AND 299",
+            [Value.Int((args.get("id") ?? Json.Null).as_i64() ?? -1),Value.Int((args.get("event") ?? Json.Null).as_i64() ?? -1)])
+    } else { fail Problem.Invalid("Unknown action.") }
+    return parse(#"{}"#)!
+}
+
+pub fn call(db: Database, owner: String, name: String, args: Json) -> Json ! Problem {
+    if owner != "" {
+        var found = false
+        if let Json.Array(entries) = tools() {
+            for tool in entries {
+                if field(tool,"name") != name { continue }
+                found = true
+                var validator = Validator.new(tool.get("inputSchema")!, Draft.Draft202012)
+                if let problem = validator.validate(args)! {
+                    fail Problem.Invalid("Invalid {problem.json_path()} for {name}. Check the tool schema.")
+                }
+            }
+        }
+        if not found { fail Problem.Invalid("Unknown creator tool.") }
+    }
+    try db.begin()
+    let result = match dispatch(db,owner,name,args) {
+        ok(data) => data,
+        err(problem) => {
+            try db.rollback()
+            fail problem
+        },
+    }
+    return result
+}
+
+fn dispatch(db: Database, owner: String, name: String, args: Json) -> Json ! Problem {
+    let result = if owner == "" { try admin(db,name,args) } else { try creator(db,owner,name,args) }
+    try db.commit()
+    return result
+}

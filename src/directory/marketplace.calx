@@ -1,0 +1,256 @@
+module directory.marketplace
+
+import directory.market.{call, field, message, setup, tools}
+import std.bytes.{hex, base64}
+import std.crypto.{random_bytes}
+import std.env.{args as accounts}
+import std.fs.{create_new, exists, make_dir_all, read_text}
+import std.hash.{hmac_sha256}
+import std.http
+import std.http.{Header}
+import std.http.server.{Request, Response, Server}
+import std.json.{Json, parse}
+import std.sqlite.{Database, SqliteError, Value}
+import std.time.{Timestamp}
+import std.zip.{Writer}
+
+const ORIGIN: str = "http://127.0.0.1:8460"
+const ROOT: str = "build/marketplace"
+
+fn key(name: String) -> String {
+    let path = "{ROOT}/{name}.key"
+    if not exists(path.copy()) {
+        var file = create_new(path.copy(),0o600)!
+        file.write(hex(random_bytes(32)).to_bytes())!
+        file.close()!
+    }
+    let token = read_text(path)!!.trim()
+    assert(token.len() == 64,"Invalid {name} key")
+    return token
+}
+
+fn rpc_error(id: Json, code: i32, reason: String) -> Response {
+    return Response.json(#"{"jsonrpc":"2.0","id":#{id},"error":{"code":#{code},"message":#{Json.Str(reason.copy())}}}"#)
+}
+
+fn rpc(db: Database, owner: String, data: Json) -> Response {
+    let id = data.get("id") ?? Json.Null
+    let method = field(data,"method")
+    if field(data,"jsonrpc") != "2.0" or method == "" {
+        return rpc_error(Json.Null,-32600,"Invalid request")
+    }
+    if data.get("id") == none { return Response.text("",202) }
+    if id.as_str() == none and id.as_i64() == none { return rpc_error(Json.Null,-32600,"Invalid id") }
+    let params = data.get("params") ?? Json.Null
+    var result = String()
+    if method == "initialize" {
+        let requested = field(params,"protocolVersion")
+        let protocol: String = if requested == "2025-03-26" or requested == "2025-06-18" { requested.copy() } else { "2025-11-25" }
+        result = #"{"protocolVersion":"#{protocol}","capabilities":{"tools":{},"resources":{}},"serverInfo":{"name":"calcite-marketplace","version":"0.1.0"}}"#
+    } else if method == "ping" {
+        result = #"{}"#
+    } else if method == "tools/list" {
+        result = #"{"tools":#{tools()}}"#
+    } else if method == "resources/list" {
+        result = #"{"resources":[{"uri":"calcite://studio/projects","name":"My projects","mimeType":"application/json"},{"uri":"calcite://studio/releases","name":"Reviews and releases","mimeType":"application/json"}]}"#
+    } else if method == "resources/templates/list" {
+        result = #"{"resourceTemplates":[]}"#
+    } else if method == "resources/read" {
+        let uri = field(params,"uri")
+        let action: String = match uri {
+            "calcite://studio/projects" => "list_projects",
+            "calcite://studio/releases" => "list_releases",
+            _ => return rpc_error(id,-32002,"Unknown resource"),
+        }
+        let contents = match call(db,owner,action,parse(#"{}"#)!) {
+            ok(value) => Json.Str("{value}"),
+            err(problem) => return rpc_error(id,-32603,message(problem)),
+        }
+        result = #"{"contents":[{"uri":"#{uri}","mimeType":"application/json","text":#{contents}}]}"#
+    } else if method == "tools/call" {
+        let name = field(params,"name")
+        if name == "" { return rpc_error(id,-32602,"Missing tool name") }
+        let args = params.get("arguments") ?? parse(#"{}"#)!
+        result = match call(db,owner,name,args) {
+            ok(value) => #"{"content":[{"type":"text","text":#{Json.Str("{value}")}}],"structuredContent":{"data":#{value}}}"#,
+            err(problem) => #"{"isError":true,"content":[{"type":"text","text":#{Json.Str(message(problem))}}]}"#,
+        }
+    } else { return rpc_error(id,-32601,"Method not found") }
+    return Response.json(#"{"jsonrpc":"2.0","id":#{id},"result":#{result}}"#)
+}
+
+fn handle(db: Database, req: Request, creators: Map<String,String>, operator: String) -> Response {
+    if req.header("Host") != some(String("127.0.0.1:8461")) or (req.header("Origin") ?? String(ORIGIN)) != ORIGIN {
+        return Response.error(403)
+    }
+    if req.method == "OPTIONS" {
+        return Response.text("",204).with_header("Access-Control-Allow-Methods","POST").with_header("Access-Control-Allow-Headers","Content-Type, Authorization, MCP-Protocol-Version")
+    }
+    if req.method != "POST" { return Response.error(405).with_header("Allow","POST") }
+    let auth = req.header("Authorization") ?? String()
+    let admin = req.path == "/admin"
+    var owner = String()
+    if admin {
+        if auth != "Bearer {operator}" { return Response.error(401) }
+    } else {
+        let account = creators.find(auth) else return Response.error(401)
+        owner = account.copy()
+    }
+    if not (req.header("Content-Type") ?? String()).starts_with("application/json") { return Response.error(415) }
+    let data = match parse(req.text() ?? String()) {
+        ok(doc) => doc,
+        err(_) => return rpc_error(Json.Null,-32700,"Bad JSON"),
+    }
+    if req.path == "/mcp" { return rpc(db,owner,data) }
+    if not admin and req.path != "/studio" { return Response.error(404) }
+    let args = data.get("arguments") ?? parse(#"{}"#)!
+    return match call(db,owner,field(data,"name"),args) {
+        ok(value) => Response.json("{value}"),
+        err(problem) => Response.json(#"{"error":#{Json.Str(message(problem))}}"#,400),
+    }
+}
+
+struct Delivery {
+    hook: i64
+    event: i64
+    request: http.Request
+}
+
+// Only one outgoing request is active. An unacknowledged row remains due across restarts.
+fn send_next(db: Database, secret: String) -> Delivery? ! SqliteError {
+    let row = try db.query_one(#"
+        SELECT d.hook,d.event,h.url,e.body FROM deliveries d
+        JOIN hooks h ON h.id=d.hook JOIN event_feed e ON e.seq=d.event
+        WHERE h.enabled AND d.due<=unixepoch() ORDER BY d.due,d.event LIMIT 1
+        "#) else return none
+    let event = row[1].as_int()!
+    let body = row[3].as_text()!
+    let timestamp = unsafe { Timestamp.now() }.unix_ms/1000
+    let signature = hex(hmac_sha256(secret.to_bytes(),"{timestamp}.{body}".to_bytes()))
+    let headers: List<Header> = [
+        Header { name:"Content-Type",value:"application/json" },
+        Header { name:"X-Calcite-Event-Id",value:"{event}" },
+        Header { name:"X-Calcite-Timestamp",value:"{timestamp}" },
+        Header { name:"X-Calcite-Signature",value:"sha256={signature}" },
+    ]
+    let request = http.post(row[2].as_text()!,headers,body.to_bytes(),5000,65536,redirects:0)
+    return some(Delivery { hook:row[0].as_int()!,event:event,request:request })
+}
+
+fn finish(db: Database, item: mut Delivery) ! SqliteError {
+    let status = match item.request.wait() {
+        ok(response) => i64(response.status),
+        err(_) => 0i64,
+    }
+    _ = try db.execute(#"
+        UPDATE deliveries SET attempts=attempts+1,status=?1,
+        due=CASE WHEN ?1 BETWEEN 200 AND 299 OR attempts>=4 THEN NULL
+        ELSE unixepoch()+CASE attempts WHEN 0 THEN 10 WHEN 1 THEN 60 WHEN 2 THEN 300 ELSE 1800 END END
+        WHERE hook=?2 AND event=?3
+        "#,[Value.Int(status),Value.Int(item.hook),Value.Int(item.event)])
+}
+
+pub fn main() {
+    var server = Server.listen(8461)!
+    server.max_body = 24 << 20
+    make_dir_all(String(ROOT))!
+    var creators = Map<String,String>()
+    creators.insert("Bearer {key("creator")}","calcite")
+    for account in accounts() {
+        assert(account.len() > 0 and account.len() <= 64 and account != "calcite","Invalid creator name")
+        for c in account.runes() {
+            assert((c >= 'a' and c <= 'z') or (c >= '0' and c <= '9') or c == '-',"Invalid creator name")
+        }
+        creators.insert("Bearer {key("creator-{account}")}",account.copy())
+    }
+    let operator = key("admin")
+    let secret = key("webhook")
+    let path = "{ROOT}/private.sqlite"
+    if not exists(path.copy()) { create_new(path.copy(),0o600)!.close()! }
+    let db = Database.open(path)!
+    setup(db)!
+    println("Marketplace: {server.url()}mcp. Private keys in {ROOT}/")
+    var pending: Delivery? = none
+    loop {
+        if let req = server.next(if pending == none { 500 } else { 25 }) {
+            let response = handle(db,req,creators,operator)
+            server.respond(req,response.with_header("Access-Control-Allow-Origin",String(ORIGIN)).with_header("Cache-Control","no-store"))
+        }
+        if let item = pending.take() {
+            if item.request.done() {
+                var completed = item
+                finish(db,mut completed)!
+            } else { pending = some(item) }
+        } else { pending = send_next(db,secret)! }
+    }
+}
+
+fn fixture(payload: str) -> Json {
+    var zip = Writer.new()
+    zip.add("plugin.toml","id='example'\nversion='1.2.3+test'\napi_version='1.0'\n".to_bytes())
+    zip.add("plugin.wasm",String(payload).to_bytes())
+    return parse(#"{"project":"example","revision":1,"bundle":"#{base64(zip.finish())}"}"#)!
+}
+
+@test
+fn creator_review() {
+    let db = Database.open(":memory:")!
+    setup(db)!
+    let init = rpc(db,"alice",parse(#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}"#)!)
+    assert(parse(String.from_utf8(init.body)!)!.pointer("/result/protocolVersion")!.as_str()! == "2025-06-18")
+    let request = parse(#"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"create_project","arguments":{"project":"example","name":"Example","kind":"plugin","summary":"First"}}}"#)!
+    let created = rpc(db,"alice",request)
+    assert(parse(String.from_utf8(created.body)!)!.pointer("/result/structuredContent/data/revision")! == Json.Int(1))
+    let empty = parse(#"{}"#)!
+    assert(call(db,"bob","list_projects",empty)!.len()==0)
+    assert(call(db,"bob","list_events",empty)!.len()==0)
+    if let ok(_) = call(db,"bob","upload_release",fixture("other")) { panic("wrong owner") }
+    let first = call(db,"alice","upload_release",fixture("first"))!
+    let sha = field(first,"sha256")
+    let decision = parse(#"{"project":"example","version":"1.2.3+test","sha256":"#{sha}","state":"approved","feedback":"OK"}"#)!
+    if let ok(_) = call(db,"alice","decide",decision) { panic("creator approval") }
+    let wrong = parse(#"{"project":"example","version":"1.2.3","sha256":"#{sha}","state":"approved"}"#)!
+    if let ok(_) = call(db,"","decide",wrong) { panic("wrong version") }
+    _ = call(db,"","decide",decision)!
+    if let ok(_) = call(db,"","decide",decision) { panic("repeated decision") }
+    let repeated = call(db,"alice","upload_release",fixture("first"))!
+    assert(field(repeated,"state")=="approved")
+    let update = call(db,"alice","upload_release",fixture("replacement"))!
+    assert(field(update,"state")=="pending" and field(update,"sha256") != sha)
+    assert(call(db,"alice","list_events",empty)!.len()==6)
+    let edit = parse(#"{"project":"example","revision":1,"summary":"Second"}"#)!
+    _ = call(db,"alice","update_project",edit)!
+    if let ok(_) = call(db,"alice","update_project",edit) { panic("stale write") }
+    let old = call(db,"alice","get_release",parse(#"{"sha256":"#{sha}"}"#)!)!
+    assert(field(old.get("listing")!,"summary") == "First")
+    db.close()!
+}
+
+@test
+fn webhook_retry() {
+    let db = Database.open(":memory:")!
+    setup(db)!
+    var receiver = Server.listen(0)!
+    // Point the test queue at an in-process receiver; real registrations require HTTPS.
+    _ = db.execute(#"INSERT INTO hooks(name,url,filters) VALUES('Test',?,'["review.requested"]')"#,[Value.Text(receiver.url())])!
+    _ = call(db,"alice","create_project",parse(#"{"project":"example","name":"Port","kind":"port","summary":"First","upstream":"https://example.org","authors":"Demo","license":"MIT"}"#)!)!
+    assert(send_next(db,"test")! == none)
+    _ = call(db,"alice","upload_release",fixture("port"))!
+    for status in [503u16,204u16] {
+        var item = send_next(db,"test")!!
+        let req = receiver.next(3000)!
+        let ts = req.header("X-Calcite-Timestamp")!
+        let body = req.text()!
+        let sig = hex(hmac_sha256("test".to_bytes(),"{ts}.{body}".to_bytes()))
+        assert(req.header("X-Calcite-Signature")! == "sha256={sig}")
+        assert(field(parse(body)!,"type") == "review.requested")
+        receiver.respond(req,Response.text("",status))
+        finish(db,mut item)!
+        assert(send_next(db,"test")! == none)
+        _ = db.execute("UPDATE deliveries SET due=0 WHERE due IS NOT NULL")!
+    }
+    let log = call(db,"","overview",parse(#"{}"#)!)!
+    assert(log.pointer("/deliveries/0/attempts")! == Json.Int(2))
+    assert(log.pointer("/deliveries/0/status")! == Json.Int(204))
+    db.close()!
+}
