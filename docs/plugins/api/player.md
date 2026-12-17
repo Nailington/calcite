@@ -609,3 +609,21 @@ int32_t calcite_v1_player_give_experience(uint64_t ctx, uint64_t player, int32_t
 | `points` | `i32` | Experience points to add. A negative amount takes points away, from 0 up. |
 
 Returns 0 on success.
+
+## player_selected_slot
+
+The hotbar slot the player currently has selected (0 to 8, matching the hotbar slots of `player_inventory`).
+
+| ID | Since | Scopes | Capability | Feature | API |
+| --- | --- | --- | --- | --- | --- |
+| 176 | 1.0 | region | none | `core` | version-resilient |
+
+```c
+int32_t calcite_v1_player_selected_slot(uint64_t ctx, uint64_t player, uint32_t* out);
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `player` | [`handle:player`](README.md#handles) | The player, in this region. |
+
+Result: `u32`. The selected hotbar slot index, 0 through 8.

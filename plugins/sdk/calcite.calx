@@ -20,7 +20,7 @@ pub const ABI_VERSION: u32 = 0x10000
 /// The first ID `event_define` gives a plugin event.
 pub const PLUGIN_EVENT_BASE: u32 = 65536
 /// How many functions the ABI has, which is also the native host table's slot count.
-pub const FN_COUNT: u32 = 176
+pub const FN_COUNT: u32 = 177
 /// How many events the ABI defines.
 pub const EVENT_COUNT: u32 = 54
 /// How many providers the ABI defines.
@@ -5095,6 +5095,15 @@ fn do_player_give_experience(token: u64, player: Player, points: i32) ! AbiError
     }
 }
 
+fn do_player_selected_slot(token: u64, player: Player) -> u32 ! AbiError {
+    var out: u32 = 0
+    let status = abi.player_selected_slot(token, player.raw, mut out)
+    if status < 0 {
+        fail AbiError { code: status }
+    }
+    return out
+}
+
 impl RegionCtx {
     /// The host's ABI version. A plugin built against a later minor version checks features before
     /// using functions added since.
@@ -5912,6 +5921,12 @@ impl RegionCtx {
     /// them again.
     pub fn player_give_experience(self, player: Player, points: i32) ! AbiError {
         try do_player_give_experience(self.token, player, points)
+    }
+
+    /// The hotbar slot the player currently has selected (0 to 8, matching the hotbar slots of
+    /// `player_inventory`).
+    pub fn player_selected_slot(self, player: Player) -> u32 ! AbiError {
+        return try do_player_selected_slot(self.token, player)
     }
 }
 
