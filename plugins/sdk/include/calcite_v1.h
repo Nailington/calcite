@@ -34,7 +34,7 @@ extern "C" {
 #define CALCITE_V1_ABI_MAJOR 1u
 #define CALCITE_V1_ABI_MINOR 0u
 #define CALCITE_V1_ABI_VERSION 0x10000u
-#define CALCITE_V1_FN_COUNT 179u
+#define CALCITE_V1_FN_COUNT 180u
 #define CALCITE_V1_PLUGIN_EVENT_BASE 65536u
 
 /* The call succeeded. */
@@ -1240,6 +1240,7 @@ typedef struct CalciteHostV1 {
     int32_t (*player_merchant_reset)(void* host, uint64_t ctx, uint64_t player);
     int32_t (*player_give_experience)(void* host, uint64_t ctx, uint64_t player, int32_t points);
     int32_t (*inventory_close)(void* host, uint64_t ctx, uint64_t inventory);
+    int32_t (*player_selected_slot)(void* host, uint64_t ctx, uint64_t player, uint32_t* out);
 } CalciteHostV1;
 
 /* The host's ABI version. A plugin built against a later minor version checks features before
@@ -1959,6 +1960,10 @@ CALCITE_V1_IMPORT("player_give_experience") int32_t calcite_v1_player_give_exper
  * returns. (ID 178)
  */
 CALCITE_V1_IMPORT("inventory_close") int32_t calcite_v1_inventory_close(uint64_t ctx, uint64_t inventory);
+/* The hotbar slot the player currently has selected (0 to 8, matching the hotbar slots of
+ * `player_inventory`). (ID 179)
+ */
+CALCITE_V1_IMPORT("player_selected_slot") int32_t calcite_v1_player_selected_slot(uint64_t ctx, uint64_t player, uint32_t* out);
 
 /* Read before anything else. A plugin whose major version differs from the host's is refused with
  * a clear message (D35). Returns The ABI version the plugin was built against, as `major << 16 |

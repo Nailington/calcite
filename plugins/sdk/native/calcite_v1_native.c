@@ -1463,4 +1463,12 @@ int32_t calcite_v1_inventory_close(uint64_t ctx, uint64_t inventory) {
     return t->inventory_close(t->host, ctx, inventory);
 }
 
+int32_t calcite_v1_player_selected_slot(uint64_t ctx, uint64_t player, uint32_t* out) {
+    const CalciteHostV1* t = calcite_v1_table;
+    if (t == NULL || t->fn_count <= 179u || (size_t)t->struct_size < offsetof(CalciteHostV1, player_selected_slot) + sizeof(t->player_selected_slot) || t->player_selected_slot == NULL) {
+        return CALCITE_V1_STATUS_UNSUPPORTED;
+    }
+    return t->player_selected_slot(t->host, ctx, player, out);
+}
+
 #endif

@@ -646,3 +646,21 @@ int32_t calcite_v1_player_give_experience(uint64_t ctx, uint64_t player, int32_t
 | `points` | `i32` | Pontos de experiência a adicionar. Um valor negativo remove pontos, sem passar de 0. |
 
 Retorna 0 se a operação for bem-sucedida.
+
+## player_selected_slot
+
+O slot da barra rápida que o jogador tem selecionado no momento (0 a 8, igual aos slots da barra rápida de `player_inventory`).
+
+| ID | Desde | Escopos | Capacidade | Recurso | API |
+| --- | --- | --- | --- | --- | --- |
+| 179 | 1.0 | region | nenhuma | `core` | independente da versão do protocolo |
+
+```c
+int32_t calcite_v1_player_selected_slot(uint64_t ctx, uint64_t player, uint32_t* out);
+```
+
+| Parâmetro | Tipo | Descrição |
+| --- | --- | --- |
+| `player` | [`handle:player`](README.md#handles) | O jogador, nesta região. |
+
+Resultado: `u32`. O índice do slot selecionado na barra rápida, de 0 a 8.

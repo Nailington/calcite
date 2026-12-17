@@ -21,7 +21,7 @@ pub const ABI_VERSION: u32 = 0x10000
 /// The first ID `event_define` gives a plugin event.
 pub const PLUGIN_EVENT_BASE: u32 = 65536
 /// How many functions the ABI has, which is also the native host table's slot count.
-pub const FN_COUNT: u32 = 179
+pub const FN_COUNT: u32 = 180
 /// How many events the ABI defines.
 pub const EVENT_COUNT: u32 = 54
 /// How many providers the ABI defines.
@@ -1429,6 +1429,8 @@ pub const FN_PLAYER_MERCHANT_RESET: u32 = 176
 pub const FN_PLAYER_GIVE_EXPERIENCE: u32 = 177
 /// The `inventory_close` function's ID.
 pub const FN_INVENTORY_CLOSE: u32 = 178
+/// The `player_selected_slot` function's ID.
+pub const FN_PLAYER_SELECTED_SLOT: u32 = 179
 
 /// The size of a `Uuid` record, in bytes.
 pub const UUID_SIZE: usize = 16
@@ -4415,6 +4417,7 @@ pub fn fn_info(id: u32) -> FnInfo? {
         176 => some(FnInfo { id: 176, name: "player_merchant_reset", group: "player", scopes: 1, load_only: false, feature: 0, capability: 2, since_minor: 0, protocol: false, arity: 1, wire: "u64 u64" }),
         177 => some(FnInfo { id: 177, name: "player_give_experience", group: "player", scopes: 1, load_only: false, feature: 0, capability: 2, since_minor: 0, protocol: false, arity: 2, wire: "u64 u64 i32" }),
         178 => some(FnInfo { id: 178, name: "inventory_close", group: "inventory", scopes: 1, load_only: false, feature: 5, capability: 6, since_minor: 0, protocol: false, arity: 1, wire: "u64 u64" }),
+        179 => some(FnInfo { id: 179, name: "player_selected_slot", group: "player", scopes: 1, load_only: false, feature: 0, capability: -1, since_minor: 0, protocol: false, arity: 2, wire: "u64 u64 out_u32" }),
         _ => none,
     }
 }
@@ -4601,6 +4604,7 @@ pub fn fn_by_name(name: String) -> u32? {
         "player_merchant_reset" => some(176),
         "player_give_experience" => some(177),
         "inventory_close" => some(178),
+        "player_selected_slot" => some(179),
         _ => none,
     }
 }
@@ -6265,6 +6269,12 @@ pub interface HostV1 {
     fn inventory_close(mut self, ctx: CtxToken, inventory: AbiHandle) -> i32 {
         return STATUS_UNSUPPORTED
     }
+
+    /// The hotbar slot the player currently has selected (0 to 8, matching the hotbar slots of
+    /// `player_inventory`).
+    fn player_selected_slot(mut self, ctx: CtxToken, player: AbiHandle, out: mut u32) -> i32 {
+        return STATUS_UNSUPPORTED
+    }
 }
 
 fn wire_bool(v: u64) -> bool? {
@@ -6518,6 +6528,7 @@ pub fn dispatch(host: mut dyn HostV1, mem: mut dyn Memory, id: u32, ctx: CtxToke
         176 => call_player_merchant_reset(mut host, ctx, args),
         177 => call_player_give_experience(mut host, ctx, args),
         178 => call_inventory_close(mut host, ctx, args),
+        179 => call_player_selected_slot(mut host, mut mem, ctx, args),
         _ => STATUS_UNSUPPORTED,
     }
 }
@@ -8909,4 +8920,23 @@ fn call_inventory_close(host: mut dyn HostV1, ctx: CtxToken, args: List<u64>) ->
         return STATUS_BAD_HANDLE
     }
     return host.inventory_close(ctx, inventory)
+}
+
+fn call_player_selected_slot(host: mut dyn HostV1, mem: mut dyn Memory, ctx: CtxToken, args: List<u64>) -> i32 {
+    let player = AbiHandle { raw: args[0] }
+    if not player.is(HANDLE_PLAYER) {
+        return STATUS_BAD_HANDLE
+    }
+    if not mem.fits(args[1], 4) {
+        return STATUS_BAD_ARGUMENT
+    }
+    var out: u32 = 0
+    let status = host.player_selected_slot(ctx, player, mut out)
+    if status < 0 {
+        return status
+    }
+    if not mem.write(args[1], le_u32(out)) {
+        return STATUS_BAD_ARGUMENT
+    }
+    return status
 }
