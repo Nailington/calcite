@@ -325,6 +325,8 @@ pub fn menu_closed(ctx: RegionCtx, e: Event) ! AbiError {
     let Tag.Long(raw) = e.fields["inventory"] else return
     let inventory = Inventory { raw: u64.wrap(raw) }
     try ctx.log(LOG_LEVEL_INFO, "menu closed {(try ctx.inventory_get(inventory, 0)).is_empty()} {not (try ctx.inventory_get(inventory, 26)).is_empty()}")
+}
+
 @on("player_death")
 pub fn player_died(ctx: RegionCtx, e: Event) ! AbiError {
     let player = e.player("player") else fail AbiError { code: -1 }
