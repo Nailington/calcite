@@ -1,0 +1,142 @@
+19:16:44 seed
+Trader teleport (0.5, 150.0, 0.5)
+19:16:48 gamemode survival Trader
+19:16:48 effect give Trader minecraft:resistance 999999 255 true
+19:16:48 effect give Trader minecraft:regeneration 999999 255 true
+19:16:48 effect give Trader minecraft:saturation 999999 255 true
+Thief teleport (192.5, 150.0, 0.5)
+19:16:49 gamemode survival Thief
+19:16:49 effect give Thief minecraft:resistance 999999 255 true
+19:16:49 effect give Thief minecraft:regeneration 999999 255 true
+19:16:49 effect give Thief minecraft:saturation 999999 255 true
+19:16:49 difficulty hard
+19:16:49 tp Trader 0.5 150 0.5
+19:16:49 tp Thief 192.5 150 0.5
+Trader teleport (0.5, 150.0, 0.5)
+Thief teleport (192.5, 150.0, 0.5)
+19:17:34 list
+19:17:34 spark profiler start
+19:17:40 tick query
+19:17:45 tick query
+19:17:50 tick query
+19:17:55 tick query
+19:18:00 tick query
+19:18:05 tick query
+19:18:10 tick query
+19:18:15 tick query
+19:18:20 tick query
+19:18:25 tick query
+19:18:30 tick query
+19:18:35 tick query
+19:18:40 tick query
+19:18:45 tick query
+19:18:50 tick query
+19:18:55 tick query
+19:19:00 tick query
+19:19:05 tick query
+19:19:10 tick query
+19:19:15 tick query
+19:19:20 tick query
+19:19:25 tick query
+19:19:30 tick query
+19:19:35 tick query
+19:19:40 tick query
+19:19:45 tick query
+19:19:50 tick query
+19:19:55 tick query
+19:20:00 tick query
+19:20:05 tick query
+19:20:10 tick query
+19:20:15 tick query
+19:20:20 tick query
+19:20:25 tick query
+19:20:30 tick query
+19:20:35 tick query
+19:20:40 tick query
+19:20:45 tick query
+19:20:50 tick query
+19:20:55 tick query
+19:21:00 tick query
+19:21:05 tick query
+19:21:10 tick query
+19:21:15 tick query
+19:21:20 tick query
+19:21:25 tick query
+19:21:30 tick query
+19:21:35 tick query
+19:21:40 tick query
+19:21:45 tick query
+19:21:50 tick query
+19:21:55 tick query
+19:22:00 tick query
+19:22:05 tick query
+19:22:10 tick query
+19:22:15 tick query
+19:22:20 tick query
+19:22:25 tick query
+19:22:30 tick query
+19:22:35 tick query
+19:22:40 tick query
+19:22:45 tick query
+19:22:50 tick query
+19:22:55 tick query
+19:23:00 tick query
+19:23:05 tick query
+19:23:10 tick query
+19:23:15 tick query
+19:23:20 tick query
+19:23:25 tick query
+19:23:30 tick query
+19:23:35 tick query
+19:23:40 tick query
+19:23:45 tick query
+19:23:50 tick query
+19:23:55 tick query
+19:24:00 tick query
+19:24:05 tick query
+19:24:10 tick query
+19:24:15 tick query
+19:24:20 tick query
+19:24:25 tick query
+19:24:30 tick query
+19:24:35 tick query
+19:24:40 tick query
+19:24:45 tick query
+19:24:50 tick query
+19:24:55 tick query
+19:25:00 tick query
+19:25:05 tick query
+19:25:10 tick query
+19:25:15 tick query
+19:25:20 tick query
+19:25:25 tick query
+19:25:30 tick query
+19:25:35 tick query
+19:25:40 tick query
+19:25:45 tick query
+19:25:50 tick query
+19:25:55 tick query
+19:26:00 tick query
+19:26:05 tick query
+19:26:10 tick query
+19:26:15 tick query
+19:26:20 tick query
+19:26:25 tick query
+19:26:30 tick query
+19:26:35 tick query
+19:26:40 tick query
+19:26:45 tick query
+19:26:50 tick query
+19:26:55 tick query
+19:27:00 tick query
+19:27:05 tick query
+19:27:10 tick query
+19:27:15 tick query
+19:27:20 tick query
+19:27:25 tick query
+19:27:30 tick query
+19:27:35 tick query
+19:27:35 spark profiler stop --save-to-file
+19:27:36 list
+RESULT spark 600.0018893709639 10.2875
+19:27:39 stop

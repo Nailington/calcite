@@ -1,0 +1,634 @@
+[19:05:16] [Server Supervisor/INFO]: Players connect through the supervisor on port 42172, so a crash doesn't disconnect them
+[19:05:16] [ServerMain/INFO]: Anti-xray: off
+[19:05:16] [ServerMain/INFO]: Seed protection: off
+[19:05:16] [ServerMain/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[19:05:16] [ServerMain/INFO]: Downloading the vanilla 26.4.1 data, 5.7 MB of Mojang's 42.6 MB client jar, from https://piston-data.mojang.com/v1/objects/c51ee711a01fe08367403248f57ab6be85b372ac/client.jar
+[19:05:16] [ServerMain/INFO]: Saved it to cache/vanilla-26.4.1.data
+[19:05:17] [Worker-Main-1/INFO]: Loaded 1919 advancements
+[19:05:17] [ServerMain/INFO]: Threads for 6 processors: per dimension 5 world generators and up to 5 chunk readers and 5 savers; up to 5 packet encoders; 6 for parallel work
+[19:05:17] [Server thread/INFO]: Starting minecraft server version 26.4.1
+[19:05:17] [Server thread/INFO]: Loading properties
+[19:05:17] [Server thread/INFO]: Default game type: SURVIVAL
+[19:05:17] [Server thread/INFO]: Starting Minecraft server on 127.0.0.1:42172
+[19:05:17] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[19:05:17] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[19:05:17] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[19:05:17] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[19:05:17] [Server thread/INFO]: Preparing level "world"
+[19:05:17] [Server thread/INFO]: Loading 0 persistent chunks...
+[19:05:17] [Server thread/INFO]: Time elapsed: 0 ms
+[19:05:17] [Server thread/INFO]: Done (0.001s)! For help, type "help"
+[19:05:17] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[19:05:17] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[19:05:17] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[19:05:17] [Server thread/INFO]: System chat: Seed: [7691288805808601729]
+[19:05:17] [Server thread/INFO]: Trader[/127.0.0.1:59540] logged in with entity id 72 at (0.5, 150.0, 0.5)
+[19:05:17] [Server thread/INFO]: System chat: Trader joined the game
+[19:05:17] [Server thread/INFO]: System chat: Applied 1 effect(s) to Trader
+[19:05:17] [Server thread/INFO]: System chat: Applied 1 effect(s) to Trader
+[19:05:17] [Server thread/INFO]: System chat: Applied 1 effect(s) to Trader
+[19:05:20] [Server thread/INFO]: Thief[/127.0.0.1:59552] logged in with entity id 301 at (192.5, 150.0, 0.5)
+[19:05:20] [Server thread/INFO]: System chat: Thief joined the game
+[19:05:20] [Server thread/INFO]: System chat: Applied 1 effect(s) to Thief
+[19:05:20] [Server thread/INFO]: System chat: Applied 1 effect(s) to Thief
+[19:05:20] [Server thread/INFO]: System chat: Applied 1 effect(s) to Thief
+[19:05:20] [Server thread/INFO]: System chat: The difficulty did not change; it is already set to Hard
+[19:05:20] [Server thread/INFO]: System chat: Teleported Trader to 0.500000, 150.000000, 0.500000
+[19:05:20] [Server thread/INFO]: System chat: Teleported Thief to 192.500000, 150.000000, 0.500000
+[19:06:05] [Server thread/INFO]: System chat: There are 2 of a max of 20 players online: Trader, Thief
+[19:06:05] [Server thread/INFO]: System chat: Profiler started for 600s [uploads off]. Run /profile stop when ready.
+[19:06:05] [Server thread/INFO]: System chat: Server Health  up 49s  |  2/20 players  [profiling]
+[19:06:05] [Server thread/INFO]: System chat:   TPS: 20.0 (5s), 20.0 (1m), 20.0 (5m), 20.0 (15m)
+[19:06:05] [Server thread/INFO]: System chat:   MSPT (1m): 15.35 avg  31.02 p95  78.55 p99  87.58 max ms
+[19:06:05] [Server thread/INFO]: System chat:   CPU: 8.9% (6 cores)  |  RAM: 377 MB / 47.05 GB (0.8%)
+[19:06:05] [Server thread/INFO]: System chat:   overworld: 1989 chunks (493 ticking), 638 entities, 220 block entities
+[19:06:05] [Server thread/INFO]: System chat:   the_nether: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:06:05] [Server thread/INFO]: System chat:   the_end: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:06:05] [Server thread/INFO]: System chat:   Spikes: 38 total  [View spikes]
+[19:06:10] [Server thread/INFO]: System chat: The game is running normally
+[19:06:10] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.2ms (Target: 50.0ms)
+[19:06:10] [Server thread/INFO]: System chat: Percentiles: P50: 12.5ms P95: 16.8ms P99: 33.8ms. Sample: 100
+[19:06:15] [Server thread/INFO]: System chat: The game is running normally
+[19:06:15] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.4ms (Target: 50.0ms)
+[19:06:15] [Server thread/INFO]: System chat: Percentiles: P50: 12.9ms P95: 18.2ms P99: 30.2ms. Sample: 100
+[19:06:20] [Server thread/INFO]: System chat: The game is running normally
+[19:06:20] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.8ms (Target: 50.0ms)
+[19:06:20] [Server thread/INFO]: System chat: Percentiles: P50: 12.7ms P95: 19.8ms P99: 33.4ms. Sample: 100
+[19:06:25] [Server thread/INFO]: System chat: The game is running normally
+[19:06:25] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.7ms (Target: 50.0ms)
+[19:06:25] [Server thread/INFO]: System chat: Percentiles: P50: 12.8ms P95: 19.8ms P99: 32.7ms. Sample: 100
+[19:06:30] [Server thread/INFO]: System chat: The game is running normally
+[19:06:30] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.0ms (Target: 50.0ms)
+[19:06:30] [Server thread/INFO]: System chat: Percentiles: P50: 12.9ms P95: 31.1ms P99: 37.3ms. Sample: 100
+[19:06:35] [Server thread/INFO]: System chat: The game is running normally
+[19:06:35] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.6ms (Target: 50.0ms)
+[19:06:35] [Server thread/INFO]: System chat: Percentiles: P50: 13.0ms P95: 18.1ms P99: 36.7ms. Sample: 100
+[19:06:40] [Server thread/INFO]: System chat: The game is running normally
+[19:06:40] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.3ms (Target: 50.0ms)
+[19:06:40] [Server thread/INFO]: System chat: Percentiles: P50: 12.1ms P95: 18.2ms P99: 34.2ms. Sample: 100
+[19:06:45] [Server thread/INFO]: System chat: The game is running normally
+[19:06:45] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.4ms (Target: 50.0ms)
+[19:06:45] [Server thread/INFO]: System chat: Percentiles: P50: 12.5ms P95: 18.4ms P99: 33.2ms. Sample: 100
+[19:06:50] [Server thread/INFO]: System chat: The game is running normally
+[19:06:50] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.6ms (Target: 50.0ms)
+[19:06:50] [Server thread/INFO]: System chat: Percentiles: P50: 12.5ms P95: 27.6ms P99: 35.5ms. Sample: 100
+[19:06:55] [Server thread/INFO]: System chat: The game is running normally
+[19:06:55] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.8ms (Target: 50.0ms)
+[19:06:55] [Server thread/INFO]: System chat: Percentiles: P50: 12.9ms P95: 17.6ms P99: 36.3ms. Sample: 100
+[19:07:00] [Server thread/INFO]: System chat: The game is running normally
+[19:07:00] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.3ms (Target: 50.0ms)
+[19:07:00] [Server thread/INFO]: System chat: Percentiles: P50: 13.4ms P95: 19.4ms P99: 36.9ms. Sample: 100
+[19:07:05] [Server thread/INFO]: System chat: The game is running normally
+[19:07:05] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.7ms (Target: 50.0ms)
+[19:07:05] [Server thread/INFO]: System chat: Percentiles: P50: 13.0ms P95: 20.1ms P99: 35.4ms. Sample: 100
+[19:07:05] [Server thread/INFO]: System chat: Server Health  up 1m 49s  |  2/20 players  [profiling]
+[19:07:05] [Server thread/INFO]: System chat:   TPS: 20.0 (5s), 20.0 (1m), 20.0 (5m), 20.0 (15m)
+[19:07:05] [Server thread/INFO]: System chat:   MSPT (1m): 13.64 avg  18.18 p95  33.20 p99  37.33 max ms
+[19:07:05] [Server thread/INFO]: System chat:   CPU: 5.1% (6 cores)  |  RAM: 377 MB / 47.05 GB (0.8%)
+[19:07:05] [Server thread/INFO]: System chat:   overworld: 1989 chunks (493 ticking), 641 entities, 220 block entities
+[19:07:05] [Server thread/INFO]: System chat:   the_nether: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:07:05] [Server thread/INFO]: System chat:   the_end: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:07:05] [Server thread/INFO]: System chat:   Spikes: 38 total  [View spikes]
+[19:07:05] [Server thread/INFO]: System chat: Test passed. Count: 641
+[19:07:10] [Server thread/INFO]: System chat: The game is running normally
+[19:07:10] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.1ms (Target: 50.0ms)
+[19:07:10] [Server thread/INFO]: System chat: Percentiles: P50: 11.9ms P95: 26.3ms P99: 34.8ms. Sample: 100
+[19:07:15] [Server thread/INFO]: System chat: The game is running normally
+[19:07:15] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.9ms (Target: 50.0ms)
+[19:07:15] [Server thread/INFO]: System chat: Percentiles: P50: 12.1ms P95: 17.1ms P99: 33.4ms. Sample: 100
+[19:07:20] [Server thread/INFO]: System chat: The game is running normally
+[19:07:20] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.2ms (Target: 50.0ms)
+[19:07:20] [Server thread/INFO]: System chat: Percentiles: P50: 11.9ms P95: 27.2ms P99: 36.4ms. Sample: 100
+[19:07:25] [Server thread/INFO]: System chat: The game is running normally
+[19:07:25] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.1ms (Target: 50.0ms)
+[19:07:25] [Server thread/INFO]: System chat: Percentiles: P50: 12.3ms P95: 17.2ms P99: 31.1ms. Sample: 100
+[19:07:30] [Server thread/INFO]: System chat: The game is running normally
+[19:07:30] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.2ms (Target: 50.0ms)
+[19:07:30] [Server thread/INFO]: System chat: Percentiles: P50: 12.2ms P95: 29.8ms P99: 36.8ms. Sample: 100
+[19:07:35] [Server thread/INFO]: System chat: The game is running normally
+[19:07:35] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.4ms (Target: 50.0ms)
+[19:07:35] [Server thread/INFO]: System chat: Percentiles: P50: 12.5ms P95: 19.5ms P99: 32.7ms. Sample: 100
+[19:07:40] [Server thread/INFO]: System chat: The game is running normally
+[19:07:40] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.2ms (Target: 50.0ms)
+[19:07:40] [Server thread/INFO]: System chat: Percentiles: P50: 13.1ms P95: 18.6ms P99: 35.2ms. Sample: 100
+[19:07:45] [Server thread/INFO]: System chat: The game is running normally
+[19:07:45] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.5ms (Target: 50.0ms)
+[19:07:45] [Server thread/INFO]: System chat: Percentiles: P50: 12.7ms P95: 19.7ms P99: 33.6ms. Sample: 100
+[19:07:50] [Server thread/INFO]: System chat: The game is running normally
+[19:07:50] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.6ms (Target: 50.0ms)
+[19:07:50] [Server thread/INFO]: System chat: Percentiles: P50: 12.8ms P95: 17.9ms P99: 37.0ms. Sample: 100
+[19:07:55] [Server thread/INFO]: System chat: The game is running normally
+[19:07:55] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.7ms (Target: 50.0ms)
+[19:07:55] [Server thread/INFO]: System chat: Percentiles: P50: 12.8ms P95: 28.7ms P99: 32.6ms. Sample: 100
+[19:08:00] [Server thread/INFO]: System chat: The game is running normally
+[19:08:00] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.9ms (Target: 50.0ms)
+[19:08:00] [Server thread/INFO]: System chat: Percentiles: P50: 13.0ms P95: 17.8ms P99: 33.9ms. Sample: 100
+[19:08:05] [Server thread/INFO]: System chat: The game is running normally
+[19:08:05] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.3ms (Target: 50.0ms)
+[19:08:05] [Server thread/INFO]: System chat: Percentiles: P50: 12.9ms P95: 30.1ms P99: 35.0ms. Sample: 100
+[19:08:05] [Server thread/INFO]: System chat: Server Health  up 2m 49s  |  2/20 players  [profiling]
+[19:08:05] [Server thread/INFO]: System chat:   TPS: 20.0 (5s), 20.0 (1m), 20.0 (5m), 20.0 (15m)
+[19:08:05] [Server thread/INFO]: System chat:   MSPT (1m): 13.51 avg  18.20 p95  33.41 p99  37.01 max ms
+[19:08:05] [Server thread/INFO]: System chat:   CPU: 5.0% (6 cores)  |  RAM: 377 MB / 47.05 GB (0.8%)
+[19:08:05] [Server thread/INFO]: System chat:   overworld: 1989 chunks (493 ticking), 646 entities, 220 block entities
+[19:08:05] [Server thread/INFO]: System chat:   the_nether: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:08:05] [Server thread/INFO]: System chat:   the_end: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:08:05] [Server thread/INFO]: System chat:   Spikes: 38 total  [View spikes]
+[19:08:05] [Server thread/INFO]: System chat: Test passed. Count: 646
+[19:08:10] [Server thread/INFO]: System chat: The game is running normally
+[19:08:10] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.3ms (Target: 50.0ms)
+[19:08:10] [Server thread/INFO]: System chat: Percentiles: P50: 12.2ms P95: 28.6ms P99: 33.2ms. Sample: 100
+[19:08:15] [Server thread/INFO]: System chat: The game is running normally
+[19:08:15] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.8ms (Target: 50.0ms)
+[19:08:15] [Server thread/INFO]: System chat: Percentiles: P50: 11.7ms P95: 17.6ms P99: 30.0ms. Sample: 100
+[19:08:20] [Server thread/INFO]: System chat: The game is running normally
+[19:08:20] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.4ms (Target: 50.0ms)
+[19:08:20] [Server thread/INFO]: System chat: Percentiles: P50: 13.2ms P95: 29.8ms P99: 33.3ms. Sample: 100
+[19:08:25] [Server thread/INFO]: System chat: The game is running normally
+[19:08:25] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.9ms (Target: 50.0ms)
+[19:08:25] [Server thread/INFO]: System chat: Percentiles: P50: 13.2ms P95: 28.8ms P99: 33.9ms. Sample: 100
+[19:08:30] [Server thread/INFO]: System chat: The game is running normally
+[19:08:30] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.2ms (Target: 50.0ms)
+[19:08:30] [Server thread/INFO]: System chat: Percentiles: P50: 13.0ms P95: 19.0ms P99: 37.6ms. Sample: 100
+[19:08:35] [Server thread/INFO]: System chat: The game is running normally
+[19:08:35] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.8ms (Target: 50.0ms)
+[19:08:35] [Server thread/INFO]: System chat: Percentiles: P50: 12.3ms P95: 28.7ms P99: 38.5ms. Sample: 100
+[19:08:40] [Server thread/INFO]: System chat: The game is running normally
+[19:08:40] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.3ms (Target: 50.0ms)
+[19:08:40] [Server thread/INFO]: System chat: Percentiles: P50: 11.9ms P95: 18.7ms P99: 35.2ms. Sample: 100
+[19:08:45] [Server thread/INFO]: System chat: The game is running normally
+[19:08:45] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.4ms (Target: 50.0ms)
+[19:08:45] [Server thread/INFO]: System chat: Percentiles: P50: 11.8ms P95: 19.7ms P99: 35.9ms. Sample: 100
+[19:08:50] [Server thread/INFO]: System chat: The game is running normally
+[19:08:50] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.1ms (Target: 50.0ms)
+[19:08:50] [Server thread/INFO]: System chat: Percentiles: P50: 11.7ms P95: 17.3ms P99: 35.9ms. Sample: 100
+[19:08:55] [Server thread/INFO]: System chat: The game is running normally
+[19:08:55] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.2ms (Target: 50.0ms)
+[19:08:55] [Server thread/INFO]: System chat: Percentiles: P50: 12.6ms P95: 28.0ms P99: 34.7ms. Sample: 100
+[19:09:00] [Server thread/INFO]: System chat: The game is running normally
+[19:09:00] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.6ms (Target: 50.0ms)
+[19:09:00] [Server thread/INFO]: System chat: Percentiles: P50: 12.4ms P95: 19.9ms P99: 37.4ms. Sample: 100
+[19:09:05] [Server thread/INFO]: System chat: The game is running normally
+[19:09:05] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.5ms (Target: 50.0ms)
+[19:09:05] [Server thread/INFO]: System chat: Percentiles: P50: 12.0ms P95: 27.8ms P99: 34.1ms. Sample: 100
+[19:09:05] [Server thread/INFO]: System chat: Server Health  up 3m 49s  |  2/20 players  [profiling]
+[19:09:05] [Server thread/INFO]: System chat:   TPS: 20.0 (5s), 20.0 (1m), 20.0 (5m), 20.0 (15m)
+[19:09:05] [Server thread/INFO]: System chat:   MSPT (1m): 13.54 avg  19.01 p95  33.96 p99  38.53 max ms
+[19:09:05] [Server thread/INFO]: System chat:   CPU: 5.0% (6 cores)  |  RAM: 377 MB / 47.05 GB (0.8%)
+[19:09:05] [Server thread/INFO]: System chat:   overworld: 1989 chunks (493 ticking), 642 entities, 220 block entities
+[19:09:05] [Server thread/INFO]: System chat:   the_nether: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:09:05] [Server thread/INFO]: System chat:   the_end: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:09:05] [Server thread/INFO]: System chat:   Spikes: 38 total  [View spikes]
+[19:09:05] [Server thread/INFO]: System chat: Test passed. Count: 642
+[19:09:10] [Server thread/INFO]: System chat: The game is running normally
+[19:09:10] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.6ms (Target: 50.0ms)
+[19:09:10] [Server thread/INFO]: System chat: Percentiles: P50: 11.5ms P95: 18.1ms P99: 29.9ms. Sample: 100
+[19:09:15] [Server thread/INFO]: System chat: The game is running normally
+[19:09:15] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.8ms (Target: 50.0ms)
+[19:09:15] [Server thread/INFO]: System chat: Percentiles: P50: 12.6ms P95: 29.3ms P99: 34.8ms. Sample: 100
+[19:09:20] [Server thread/INFO]: System chat: The game is running normally
+[19:09:20] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.0ms (Target: 50.0ms)
+[19:09:20] [Server thread/INFO]: System chat: Percentiles: P50: 13.0ms P95: 28.2ms P99: 35.1ms. Sample: 100
+[19:09:25] [Server thread/INFO]: System chat: The game is running normally
+[19:09:25] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.2ms (Target: 50.0ms)
+[19:09:25] [Server thread/INFO]: System chat: Percentiles: P50: 12.3ms P95: 18.2ms P99: 34.6ms. Sample: 100
+[19:09:30] [Server thread/INFO]: System chat: The game is running normally
+[19:09:30] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.6ms (Target: 50.0ms)
+[19:09:30] [Server thread/INFO]: System chat: Percentiles: P50: 12.8ms P95: 18.4ms P99: 36.9ms. Sample: 100
+[19:09:35] [Server thread/INFO]: System chat: The game is running normally
+[19:09:35] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.1ms (Target: 50.0ms)
+[19:09:35] [Server thread/INFO]: System chat: Percentiles: P50: 11.8ms P95: 18.3ms P99: 36.1ms. Sample: 100
+[19:09:40] [Server thread/INFO]: System chat: The game is running normally
+[19:09:40] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.5ms (Target: 50.0ms)
+[19:09:40] [Server thread/INFO]: System chat: Percentiles: P50: 12.4ms P95: 29.2ms P99: 33.1ms. Sample: 100
+[19:09:45] [Server thread/INFO]: System chat: The game is running normally
+[19:09:45] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.6ms (Target: 50.0ms)
+[19:09:45] [Server thread/INFO]: System chat: Percentiles: P50: 12.8ms P95: 18.7ms P99: 39.6ms. Sample: 100
+[19:09:50] [Server thread/INFO]: System chat: The game is running normally
+[19:09:50] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.0ms (Target: 50.0ms)
+[19:09:50] [Server thread/INFO]: System chat: Percentiles: P50: 13.9ms P95: 30.3ms P99: 38.5ms. Sample: 100
+[19:09:55] [Server thread/INFO]: System chat: The game is running normally
+[19:09:55] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.4ms (Target: 50.0ms)
+[19:09:55] [Server thread/INFO]: System chat: Percentiles: P50: 12.6ms P95: 29.9ms P99: 33.0ms. Sample: 100
+[19:10:00] [Server thread/INFO]: System chat: The game is running normally
+[19:10:00] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.2ms (Target: 50.0ms)
+[19:10:00] [Server thread/INFO]: System chat: Percentiles: P50: 13.6ms P95: 28.7ms P99: 33.2ms. Sample: 100
+[19:10:05] [Server thread/INFO]: System chat: The game is running normally
+[19:10:05] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.3ms (Target: 50.0ms)
+[19:10:05] [Server thread/INFO]: System chat: Percentiles: P50: 12.7ms P95: 19.0ms P99: 34.5ms. Sample: 100
+[19:10:05] [Server thread/INFO]: System chat: Server Health  up 4m 49s  |  2/20 players  [profiling]
+[19:10:05] [Server thread/INFO]: System chat:   TPS: 20.0 (5s), 20.0 (1m), 20.0 (5m), 20.0 (15m)
+[19:10:05] [Server thread/INFO]: System chat:   MSPT (1m): 13.53 avg  19.02 p95  34.34 p99  39.62 max ms
+[19:10:05] [Server thread/INFO]: System chat:   CPU: 5.0% (6 cores)  |  RAM: 377 MB / 47.05 GB (0.8%)
+[19:10:05] [Server thread/INFO]: System chat:   overworld: 1989 chunks (493 ticking), 643 entities, 220 block entities
+[19:10:05] [Server thread/INFO]: System chat:   the_nether: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:10:05] [Server thread/INFO]: System chat:   the_end: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:10:05] [Server thread/INFO]: System chat:   Spikes: 38 total  [View spikes]
+[19:10:05] [Server thread/INFO]: System chat: Test passed. Count: 643
+[19:10:10] [Server thread/INFO]: System chat: The game is running normally
+[19:10:10] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.4ms (Target: 50.0ms)
+[19:10:10] [Server thread/INFO]: System chat: Percentiles: P50: 12.0ms P95: 29.8ms P99: 34.7ms. Sample: 100
+[19:10:15] [Server thread/INFO]: System chat: The game is running normally
+[19:10:15] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.0ms (Target: 50.0ms)
+[19:10:15] [Server thread/INFO]: System chat: Percentiles: P50: 11.6ms P95: 19.0ms P99: 37.5ms. Sample: 100
+[19:10:20] [Server thread/INFO]: System chat: The game is running normally
+[19:10:20] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.9ms (Target: 50.0ms)
+[19:10:20] [Server thread/INFO]: System chat: Percentiles: P50: 11.8ms P95: 18.4ms P99: 34.5ms. Sample: 100
+[19:10:25] [Server thread/INFO]: System chat: The game is running normally
+[19:10:25] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.4ms (Target: 50.0ms)
+[19:10:25] [Server thread/INFO]: System chat: Percentiles: P50: 12.6ms P95: 28.6ms P99: 35.4ms. Sample: 100
+[19:10:30] [Server thread/INFO]: System chat: The game is running normally
+[19:10:30] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.1ms (Target: 50.0ms)
+[19:10:30] [Server thread/INFO]: System chat: Percentiles: P50: 12.4ms P95: 17.1ms P99: 33.0ms. Sample: 100
+[19:10:35] [Server thread/INFO]: System chat: The game is running normally
+[19:10:35] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.1ms (Target: 50.0ms)
+[19:10:35] [Server thread/INFO]: System chat: Percentiles: P50: 11.9ms P95: 19.9ms P99: 34.1ms. Sample: 100
+[19:10:40] [Server thread/INFO]: System chat: The game is running normally
+[19:10:40] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.0ms (Target: 50.0ms)
+[19:10:40] [Server thread/INFO]: System chat: Percentiles: P50: 12.4ms P95: 17.3ms P99: 32.7ms. Sample: 100
+[19:10:45] [Server thread/INFO]: System chat: The game is running normally
+[19:10:45] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.4ms (Target: 50.0ms)
+[19:10:45] [Server thread/INFO]: System chat: Percentiles: P50: 12.3ms P95: 28.2ms P99: 33.1ms. Sample: 100
+[19:10:50] [Server thread/INFO]: System chat: The game is running normally
+[19:10:50] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.4ms (Target: 50.0ms)
+[19:10:50] [Server thread/INFO]: System chat: Percentiles: P50: 12.2ms P95: 26.0ms P99: 33.5ms. Sample: 100
+[19:10:55] [Server thread/INFO]: System chat: The game is running normally
+[19:10:55] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.1ms (Target: 50.0ms)
+[19:10:55] [Server thread/INFO]: System chat: Percentiles: P50: 12.1ms P95: 17.7ms P99: 30.7ms. Sample: 100
+[19:11:00] [Server thread/INFO]: System chat: The game is running normally
+[19:11:00] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.5ms (Target: 50.0ms)
+[19:11:00] [Server thread/INFO]: System chat: Percentiles: P50: 12.4ms P95: 28.3ms P99: 35.0ms. Sample: 100
+[19:11:05] [Server thread/INFO]: System chat: The game is running normally
+[19:11:05] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.2ms (Target: 50.0ms)
+[19:11:05] [Server thread/INFO]: System chat: Percentiles: P50: 12.7ms P95: 19.3ms P99: 33.2ms. Sample: 100
+[19:11:05] [Server thread/INFO]: System chat: Server Health  up 5m 49s  |  2/20 players  [profiling]
+[19:11:05] [Server thread/INFO]: System chat:   TPS: 20.0 (5s), 20.0 (1m), 20.0 (5m), 20.0 (15m)
+[19:11:05] [Server thread/INFO]: System chat:   MSPT (1m): 13.21 avg  18.59 p95  33.53 p99  37.54 max ms
+[19:11:05] [Server thread/INFO]: System chat:   CPU: 5.0% (6 cores)  |  RAM: 380 MB / 47.05 GB (0.8%)
+[19:11:05] [Server thread/INFO]: System chat:   overworld: 1989 chunks (493 ticking), 647 entities, 220 block entities
+[19:11:05] [Server thread/INFO]: System chat:   the_nether: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:11:05] [Server thread/INFO]: System chat:   the_end: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:11:05] [Server thread/INFO]: System chat:   Spikes: 38 total  [View spikes]
+[19:11:05] [Server thread/INFO]: System chat: Test passed. Count: 647
+[19:11:10] [Server thread/INFO]: System chat: The game is running normally
+[19:11:10] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.9ms (Target: 50.0ms)
+[19:11:10] [Server thread/INFO]: System chat: Percentiles: P50: 13.3ms P95: 28.6ms P99: 34.2ms. Sample: 100
+[19:11:15] [Server thread/INFO]: System chat: The game is running normally
+[19:11:15] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.5ms (Target: 50.0ms)
+[19:11:15] [Server thread/INFO]: System chat: Percentiles: P50: 12.4ms P95: 28.2ms P99: 33.8ms. Sample: 100
+[19:11:20] [Server thread/INFO]: System chat: The game is running normally
+[19:11:20] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.1ms (Target: 50.0ms)
+[19:11:20] [Server thread/INFO]: System chat: Percentiles: P50: 11.8ms P95: 17.4ms P99: 36.0ms. Sample: 100
+[19:11:25] [Server thread/INFO]: System chat: The game is running normally
+[19:11:25] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.6ms (Target: 50.0ms)
+[19:11:25] [Server thread/INFO]: System chat: Percentiles: P50: 12.6ms P95: 20.2ms P99: 34.9ms. Sample: 100
+[19:11:30] [Server thread/INFO]: System chat: The game is running normally
+[19:11:30] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.2ms (Target: 50.0ms)
+[19:11:30] [Server thread/INFO]: System chat: Percentiles: P50: 12.0ms P95: 27.5ms P99: 32.7ms. Sample: 100
+[19:11:35] [Server thread/INFO]: System chat: The game is running normally
+[19:11:35] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.3ms (Target: 50.0ms)
+[19:11:35] [Server thread/INFO]: System chat: Percentiles: P50: 12.7ms P95: 28.7ms P99: 30.4ms. Sample: 100
+[19:11:40] [Server thread/INFO]: System chat: The game is running normally
+[19:11:40] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.7ms (Target: 50.0ms)
+[19:11:40] [Server thread/INFO]: System chat: Percentiles: P50: 12.6ms P95: 28.6ms P99: 33.5ms. Sample: 100
+[19:11:45] [Server thread/INFO]: System chat: The game is running normally
+[19:11:45] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.9ms (Target: 50.0ms)
+[19:11:45] [Server thread/INFO]: System chat: Percentiles: P50: 11.7ms P95: 26.1ms P99: 31.8ms. Sample: 100
+[19:11:50] [Server thread/INFO]: System chat: The game is running normally
+[19:11:50] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.7ms (Target: 50.0ms)
+[19:11:50] [Server thread/INFO]: System chat: Percentiles: P50: 11.7ms P95: 16.5ms P99: 34.1ms. Sample: 100
+[19:11:55] [Server thread/INFO]: System chat: The game is running normally
+[19:11:55] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.1ms (Target: 50.0ms)
+[19:11:55] [Server thread/INFO]: System chat: Percentiles: P50: 12.0ms P95: 18.0ms P99: 35.1ms. Sample: 100
+[19:12:00] [Server thread/INFO]: System chat: The game is running normally
+[19:12:00] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.5ms (Target: 50.0ms)
+[19:12:00] [Server thread/INFO]: System chat: Percentiles: P50: 11.9ms P95: 28.7ms P99: 36.4ms. Sample: 100
+[19:12:05] [Server thread/INFO]: System chat: The game is running normally
+[19:12:05] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.4ms (Target: 50.0ms)
+[19:12:05] [Server thread/INFO]: System chat: Percentiles: P50: 12.1ms P95: 19.2ms P99: 36.3ms. Sample: 100
+[19:12:05] [Server thread/INFO]: System chat: Server Health  up 6m 49s  |  2/20 players  [profiling]
+[19:12:05] [Server thread/INFO]: System chat:   TPS: 20.0 (5s), 20.0 (1m), 20.0 (5m), 20.0 (15m)
+[19:12:05] [Server thread/INFO]: System chat:   MSPT (1m): 13.33 avg  19.48 p95  32.74 p99  36.37 max ms
+[19:12:05] [Server thread/INFO]: System chat:   CPU: 4.9% (6 cores)  |  RAM: 380 MB / 47.05 GB (0.8%)
+[19:12:05] [Server thread/INFO]: System chat:   overworld: 1989 chunks (493 ticking), 647 entities, 220 block entities
+[19:12:05] [Server thread/INFO]: System chat:   the_nether: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:12:05] [Server thread/INFO]: System chat:   the_end: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:12:05] [Server thread/INFO]: System chat:   Spikes: 38 total  [View spikes]
+[19:12:05] [Server thread/INFO]: System chat: Test passed. Count: 647
+[19:12:10] [Server thread/INFO]: System chat: The game is running normally
+[19:12:10] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.3ms (Target: 50.0ms)
+[19:12:10] [Server thread/INFO]: System chat: Percentiles: P50: 12.1ms P95: 28.4ms P99: 33.6ms. Sample: 100
+[19:12:15] [Server thread/INFO]: System chat: The game is running normally
+[19:12:15] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.5ms (Target: 50.0ms)
+[19:12:15] [Server thread/INFO]: System chat: Percentiles: P50: 12.4ms P95: 20.2ms P99: 33.0ms. Sample: 100
+[19:12:20] [Server thread/INFO]: System chat: The game is running normally
+[19:12:20] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.6ms (Target: 50.0ms)
+[19:12:20] [Server thread/INFO]: System chat: Percentiles: P50: 13.4ms P95: 30.4ms P99: 36.7ms. Sample: 100
+[19:12:25] [Server thread/INFO]: System chat: The game is running normally
+[19:12:25] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.7ms (Target: 50.0ms)
+[19:12:25] [Server thread/INFO]: System chat: Percentiles: P50: 12.8ms P95: 19.5ms P99: 33.4ms. Sample: 100
+[19:12:30] [Server thread/INFO]: System chat: The game is running normally
+[19:12:30] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.2ms (Target: 50.0ms)
+[19:12:30] [Server thread/INFO]: System chat: Percentiles: P50: 13.7ms P95: 30.1ms P99: 37.4ms. Sample: 100
+[19:12:35] [Server thread/INFO]: System chat: The game is running normally
+[19:12:35] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.4ms (Target: 50.0ms)
+[19:12:35] [Server thread/INFO]: System chat: Percentiles: P50: 12.1ms P95: 28.9ms P99: 34.1ms. Sample: 100
+[19:12:40] [Server thread/INFO]: System chat: The game is running normally
+[19:12:40] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.8ms (Target: 50.0ms)
+[19:12:40] [Server thread/INFO]: System chat: Percentiles: P50: 12.7ms P95: 29.1ms P99: 35.2ms. Sample: 100
+[19:12:45] [Server thread/INFO]: System chat: The game is running normally
+[19:12:45] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.6ms (Target: 50.0ms)
+[19:12:45] [Server thread/INFO]: System chat: Percentiles: P50: 12.8ms P95: 28.1ms P99: 35.2ms. Sample: 100
+[19:12:50] [Server thread/INFO]: System chat: The game is running normally
+[19:12:50] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.3ms (Target: 50.0ms)
+[19:12:50] [Server thread/INFO]: System chat: Percentiles: P50: 13.4ms P95: 29.6ms P99: 34.3ms. Sample: 100
+[19:12:55] [Server thread/INFO]: System chat: The game is running normally
+[19:12:55] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.6ms (Target: 50.0ms)
+[19:12:55] [Server thread/INFO]: System chat: Percentiles: P50: 12.0ms P95: 27.5ms P99: 36.2ms. Sample: 100
+[19:13:00] [Server thread/INFO]: System chat: The game is running normally
+[19:13:00] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.2ms (Target: 50.0ms)
+[19:13:00] [Server thread/INFO]: System chat: Percentiles: P50: 12.3ms P95: 22.2ms P99: 31.4ms. Sample: 100
+[19:13:05] [Server thread/INFO]: System chat: The game is running normally
+[19:13:05] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.4ms (Target: 50.0ms)
+[19:13:05] [Server thread/INFO]: System chat: Percentiles: P50: 12.8ms P95: 28.6ms P99: 32.2ms. Sample: 100
+[19:13:05] [Server thread/INFO]: System chat: Server Health  up 7m 49s  |  2/20 players  [profiling]
+[19:13:05] [Server thread/INFO]: System chat:   TPS: 20.0 (5s), 20.0 (1m), 20.0 (5m), 20.0 (15m)
+[19:13:05] [Server thread/INFO]: System chat:   MSPT (1m): 13.71 avg  22.12 p95  33.34 p99  37.41 max ms
+[19:13:05] [Server thread/INFO]: System chat:   CPU: 5.1% (6 cores)  |  RAM: 380 MB / 47.05 GB (0.8%)
+[19:13:05] [Server thread/INFO]: System chat:   overworld: 1989 chunks (493 ticking), 654 entities, 220 block entities
+[19:13:05] [Server thread/INFO]: System chat:   the_nether: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:13:05] [Server thread/INFO]: System chat:   the_end: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:13:05] [Server thread/INFO]: System chat:   Spikes: 38 total  [View spikes]
+[19:13:05] [Server thread/INFO]: System chat: Test passed. Count: 654
+[19:13:10] [Server thread/INFO]: System chat: The game is running normally
+[19:13:10] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.0ms (Target: 50.0ms)
+[19:13:10] [Server thread/INFO]: System chat: Percentiles: P50: 13.4ms P95: 23.5ms P99: 34.9ms. Sample: 100
+[19:13:15] [Server thread/INFO]: System chat: The game is running normally
+[19:13:15] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.6ms (Target: 50.0ms)
+[19:13:15] [Server thread/INFO]: System chat: Percentiles: P50: 12.3ms P95: 20.0ms P99: 33.3ms. Sample: 100
+[19:13:20] [Server thread/INFO]: System chat: The game is running normally
+[19:13:20] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.2ms (Target: 50.0ms)
+[19:13:20] [Server thread/INFO]: System chat: Percentiles: P50: 12.2ms P95: 19.3ms P99: 42.6ms. Sample: 100
+[19:13:25] [Server thread/INFO]: System chat: The game is running normally
+[19:13:25] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.8ms (Target: 50.0ms)
+[19:13:25] [Server thread/INFO]: System chat: Percentiles: P50: 12.1ms P95: 18.9ms P99: 34.4ms. Sample: 100
+[19:13:30] [Server thread/INFO]: System chat: The game is running normally
+[19:13:30] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.2ms (Target: 50.0ms)
+[19:13:30] [Server thread/INFO]: System chat: Percentiles: P50: 12.3ms P95: 18.6ms P99: 31.7ms. Sample: 100
+[19:13:35] [Server thread/INFO]: System chat: The game is running normally
+[19:13:35] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.5ms (Target: 50.0ms)
+[19:13:35] [Server thread/INFO]: System chat: Percentiles: P50: 11.4ms P95: 26.7ms P99: 34.0ms. Sample: 100
+[19:13:40] [Server thread/INFO]: System chat: The game is running normally
+[19:13:40] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.6ms (Target: 50.0ms)
+[19:13:40] [Server thread/INFO]: System chat: Percentiles: P50: 12.3ms P95: 28.6ms P99: 33.9ms. Sample: 100
+[19:13:45] [Server thread/INFO]: System chat: The game is running normally
+[19:13:45] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.0ms (Target: 50.0ms)
+[19:13:45] [Server thread/INFO]: System chat: Percentiles: P50: 11.9ms P95: 19.1ms P99: 34.1ms. Sample: 100
+[19:13:50] [Server thread/INFO]: System chat: The game is running normally
+[19:13:50] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.1ms (Target: 50.0ms)
+[19:13:50] [Server thread/INFO]: System chat: Percentiles: P50: 12.1ms P95: 28.6ms P99: 31.8ms. Sample: 100
+[19:13:55] [Server thread/INFO]: System chat: The game is running normally
+[19:13:55] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.0ms (Target: 50.0ms)
+[19:13:55] [Server thread/INFO]: System chat: Percentiles: P50: 12.0ms P95: 27.0ms P99: 32.7ms. Sample: 100
+[19:14:00] [Server thread/INFO]: System chat: The game is running normally
+[19:14:00] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.2ms (Target: 50.0ms)
+[19:14:00] [Server thread/INFO]: System chat: Percentiles: P50: 12.1ms P95: 22.9ms P99: 31.1ms. Sample: 100
+[19:14:05] [Server thread/INFO]: System chat: The game is running normally
+[19:14:05] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.9ms (Target: 50.0ms)
+[19:14:05] [Server thread/INFO]: System chat: Percentiles: P50: 12.2ms P95: 18.2ms P99: 33.8ms. Sample: 100
+[19:14:05] [Server thread/INFO]: System chat: Server Health  up 8m 49s  |  2/20 players  [profiling]
+[19:14:05] [Server thread/INFO]: System chat:   TPS: 20.0 (5s), 20.0 (1m), 20.0 (5m), 20.0 (15m)
+[19:14:05] [Server thread/INFO]: System chat:   MSPT (1m): 13.18 avg  18.93 p95  31.68 p99  42.64 max ms
+[19:14:05] [Server thread/INFO]: System chat:   CPU: 4.9% (6 cores)  |  RAM: 380 MB / 47.05 GB (0.8%)
+[19:14:05] [Server thread/INFO]: System chat:   overworld: 1989 chunks (493 ticking), 660 entities, 220 block entities
+[19:14:05] [Server thread/INFO]: System chat:   the_nether: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:14:05] [Server thread/INFO]: System chat:   the_end: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:14:05] [Server thread/INFO]: System chat:   Spikes: 38 total  [View spikes]
+[19:14:05] [Server thread/INFO]: System chat: Test passed. Count: 660
+[19:14:10] [Server thread/INFO]: System chat: The game is running normally
+[19:14:10] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.1ms (Target: 50.0ms)
+[19:14:10] [Server thread/INFO]: System chat: Percentiles: P50: 12.0ms P95: 26.9ms P99: 32.3ms. Sample: 100
+[19:14:15] [Server thread/INFO]: System chat: The game is running normally
+[19:14:15] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.2ms (Target: 50.0ms)
+[19:14:15] [Server thread/INFO]: System chat: Percentiles: P50: 11.8ms P95: 29.1ms P99: 39.1ms. Sample: 100
+[19:14:20] [Server thread/INFO]: System chat: The game is running normally
+[19:14:20] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.3ms (Target: 50.0ms)
+[19:14:20] [Server thread/INFO]: System chat: Percentiles: P50: 12.3ms P95: 27.4ms P99: 31.4ms. Sample: 100
+[19:14:25] [Server thread/INFO]: System chat: The game is running normally
+[19:14:25] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.8ms (Target: 50.0ms)
+[19:14:25] [Server thread/INFO]: System chat: Percentiles: P50: 12.1ms P95: 27.7ms P99: 33.2ms. Sample: 100
+[19:14:30] [Server thread/INFO]: System chat: The game is running normally
+[19:14:30] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 15.4ms (Target: 50.0ms)
+[19:14:30] [Server thread/INFO]: System chat: Percentiles: P50: 12.6ms P95: 31.1ms P99: 81.2ms. Sample: 100
+[19:14:35] [Server thread/INFO]: System chat: The game is running normally
+[19:14:35] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.9ms (Target: 50.0ms)
+[19:14:35] [Server thread/INFO]: System chat: Percentiles: P50: 11.9ms P95: 26.2ms P99: 30.1ms. Sample: 100
+[19:14:40] [Server thread/INFO]: System chat: The game is running normally
+[19:14:40] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.5ms (Target: 50.0ms)
+[19:14:40] [Server thread/INFO]: System chat: Percentiles: P50: 11.8ms P95: 30.9ms P99: 33.6ms. Sample: 100
+[19:14:45] [Server thread/INFO]: System chat: The game is running normally
+[19:14:45] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.1ms (Target: 50.0ms)
+[19:14:45] [Server thread/INFO]: System chat: Percentiles: P50: 12.0ms P95: 30.1ms P99: 35.8ms. Sample: 100
+[19:14:50] [Server thread/INFO]: System chat: The game is running normally
+[19:14:50] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.7ms (Target: 50.0ms)
+[19:14:50] [Server thread/INFO]: System chat: Percentiles: P50: 11.6ms P95: 17.7ms P99: 34.9ms. Sample: 100
+[19:14:55] [Server thread/INFO]: System chat: The game is running normally
+[19:14:55] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.9ms (Target: 50.0ms)
+[19:14:55] [Server thread/INFO]: System chat: Percentiles: P50: 11.9ms P95: 17.6ms P99: 36.1ms. Sample: 100
+[19:15:00] [Server thread/INFO]: System chat: The game is running normally
+[19:15:00] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.6ms (Target: 50.0ms)
+[19:15:00] [Server thread/INFO]: System chat: Percentiles: P50: 11.8ms P95: 19.1ms P99: 32.6ms. Sample: 100
+[19:15:05] [Server thread/INFO]: System chat: The game is running normally
+[19:15:05] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 12.9ms (Target: 50.0ms)
+[19:15:05] [Server thread/INFO]: System chat: Percentiles: P50: 11.8ms P95: 19.9ms P99: 34.5ms. Sample: 100
+[19:15:05] [Server thread/INFO]: System chat: Server Health  up 9m 49s  |  2/20 players  [profiling]
+[19:15:05] [Server thread/INFO]: System chat:   TPS: 20.0 (5s), 20.0 (1m), 20.0 (5m), 20.0 (15m)
+[19:15:05] [Server thread/INFO]: System chat:   MSPT (1m): 13.22 avg  20.56 p95  33.20 p99  81.19 max ms
+[19:15:05] [Server thread/INFO]: System chat:   CPU: 4.9% (6 cores)  |  RAM: 381 MB / 47.05 GB (0.8%)
+[19:15:05] [Server thread/INFO]: System chat:   overworld: 1989 chunks (493 ticking), 661 entities, 220 block entities
+[19:15:05] [Server thread/INFO]: System chat:   the_nether: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:15:05] [Server thread/INFO]: System chat:   the_end: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:15:05] [Server thread/INFO]: System chat:   Spikes: 41 total  [View spikes]
+[19:15:05] [Server thread/INFO]: System chat: Test passed. Count: 661
+[19:15:10] [Server thread/INFO]: System chat: The game is running normally
+[19:15:10] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.8ms (Target: 50.0ms)
+[19:15:10] [Server thread/INFO]: System chat: Percentiles: P50: 12.5ms P95: 29.8ms P99: 36.9ms. Sample: 100
+[19:15:15] [Server thread/INFO]: System chat: The game is running normally
+[19:15:15] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.0ms (Target: 50.0ms)
+[19:15:15] [Server thread/INFO]: System chat: Percentiles: P50: 13.1ms P95: 31.1ms P99: 34.3ms. Sample: 100
+[19:15:20] [Server thread/INFO]: System chat: The game is running normally
+[19:15:20] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.9ms (Target: 50.0ms)
+[19:15:20] [Server thread/INFO]: System chat: Percentiles: P50: 12.7ms P95: 23.1ms P99: 35.1ms. Sample: 100
+[19:15:25] [Server thread/INFO]: System chat: The game is running normally
+[19:15:25] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.8ms (Target: 50.0ms)
+[19:15:25] [Server thread/INFO]: System chat: Percentiles: P50: 12.3ms P95: 31.5ms P99: 36.8ms. Sample: 100
+[19:15:30] [Server thread/INFO]: System chat: The game is running normally
+[19:15:30] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.7ms (Target: 50.0ms)
+[19:15:30] [Server thread/INFO]: System chat: Percentiles: P50: 12.2ms P95: 18.3ms P99: 38.7ms. Sample: 100
+[19:15:35] [Server thread/INFO]: System chat: The game is running normally
+[19:15:35] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.5ms (Target: 50.0ms)
+[19:15:35] [Server thread/INFO]: System chat: Percentiles: P50: 12.3ms P95: 30.1ms P99: 35.4ms. Sample: 100
+[19:15:40] [Server thread/INFO]: System chat: The game is running normally
+[19:15:40] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.7ms (Target: 50.0ms)
+[19:15:40] [Server thread/INFO]: System chat: Percentiles: P50: 12.5ms P95: 30.9ms P99: 37.6ms. Sample: 100
+[19:15:45] [Server thread/INFO]: System chat: The game is running normally
+[19:15:45] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.6ms (Target: 50.0ms)
+[19:15:45] [Server thread/INFO]: System chat: Percentiles: P50: 12.4ms P95: 28.7ms P99: 37.5ms. Sample: 100
+[19:15:50] [Server thread/INFO]: System chat: The game is running normally
+[19:15:50] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.0ms (Target: 50.0ms)
+[19:15:50] [Server thread/INFO]: System chat: Percentiles: P50: 12.6ms P95: 31.2ms P99: 36.4ms. Sample: 100
+[19:15:55] [Server thread/INFO]: System chat: The game is running normally
+[19:15:55] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 14.2ms (Target: 50.0ms)
+[19:15:55] [Server thread/INFO]: System chat: Percentiles: P50: 13.7ms P95: 19.2ms P99: 37.2ms. Sample: 100
+[19:16:00] [Server thread/INFO]: System chat: The game is running normally
+[19:16:00] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.4ms (Target: 50.0ms)
+[19:16:00] [Server thread/INFO]: System chat: Percentiles: P50: 12.2ms P95: 18.1ms P99: 34.0ms. Sample: 100
+[19:16:05] [Server thread/INFO]: System chat: The game is running normally
+[19:16:05] [Server thread/INFO]: System chat: Target tick rate: 20.0 per second.
+Average time per tick: 13.5ms (Target: 50.0ms)
+[19:16:05] [Server thread/INFO]: System chat: Percentiles: P50: 12.4ms P95: 19.2ms P99: 35.7ms. Sample: 100
+[19:16:05] [Server thread/INFO]: System chat: Server Health  up 10m 49s  |  2/20 players  [profiling]
+[19:16:05] [Server thread/INFO]: System chat:   TPS: 20.0 (5s), 20.0 (1m), 20.0 (5m), 20.0 (15m)
+[19:16:05] [Server thread/INFO]: System chat:   MSPT (1m): 13.76 avg  20.03 p95  35.01 p99  38.65 max ms
+[19:16:05] [Server thread/INFO]: System chat:   CPU: 5.2% (6 cores)  |  RAM: 381 MB / 47.05 GB (0.8%)
+[19:16:05] [Server thread/INFO]: System chat:   overworld: 1989 chunks (493 ticking), 661 entities, 220 block entities
+[19:16:05] [Server thread/INFO]: System chat:   the_nether: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:16:05] [Server thread/INFO]: System chat:   the_end: 0 chunks (0 ticking), 0 entities, 0 block entities
+[19:16:05] [Server thread/INFO]: System chat:   Spikes: 41 total  [View spikes]
+[19:16:05] [Server thread/INFO]: System chat: Test passed. Count: 661
+[19:16:05] [Server thread/INFO]: System chat: There are 2 of a max of 20 players online: Trader, Thief
+[19:16:05] [Server thread/INFO]: System chat: Profile complete  600.05s (12002 ticks)  |  20.0 TPS  |  MSPT 13.46 avg / 19.25 p95 / 81.19 max ms
+[19:16:05] [Server thread/INFO]: System chat:   Phases: entities 55.2% · chunks 27.9% · persistence 7.0% · block_entities 3.7%
+[19:16:05] [Server thread/INFO]: System chat:   Top entities: zombie 0.94ms/t, skeleton 0.85ms/t, creeper 0.67ms/t
+[19:16:05] [Server thread/INFO]: System chat:   Saved: debug/profiling/calcite-2026-12-21_19.16.05.calcite-profile.json
+[19:16:05] [Server thread/INFO]: System chat:   Profile uploads are off
+[19:16:13] [Server thread/INFO]: System chat: Stopping the server
+[19:16:13] [Server thread/INFO]: Stopping server
+[19:16:13] [Server thread/INFO]: Saving players
+[19:16:13] [Server thread/INFO]: Trader lost connection: Server closed
+[19:16:13] [Server thread/INFO]: System chat: Trader left the game
+[19:16:13] [Server thread/INFO]: Thief lost connection: Server closed
+[19:16:13] [Server thread/INFO]: System chat: Thief left the game
+[19:16:13] [Server thread/INFO]: Saving worlds
+[19:16:13] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[19:16:13] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[19:16:13] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether

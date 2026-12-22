@@ -1,0 +1,140 @@
+18:20:25 seed
+Trader teleport (0.5, 150.0, 0.5)
+18:20:26 gamemode survival Trader
+18:20:26 effect give Trader minecraft:resistance 999999 255 true
+18:20:26 effect give Trader minecraft:regeneration 999999 255 true
+18:20:26 effect give Trader minecraft:saturation 999999 255 true
+Thief teleport (192.5, 150.0, 0.5)
+18:20:29 gamemode survival Thief
+18:20:29 effect give Thief minecraft:resistance 999999 255 true
+18:20:29 effect give Thief minecraft:regeneration 999999 255 true
+18:20:29 effect give Thief minecraft:saturation 999999 255 true
+18:20:29 difficulty hard
+18:20:29 tp Trader 0.5 150 0.5
+18:20:29 tp Thief 192.5 150 0.5
+Thief teleport (192.5, 150.0, 0.5)
+Trader teleport (0.5, 150.0, 0.5)
+18:21:14 list
+18:21:19 tick query
+18:21:24 tick query
+18:21:29 tick query
+18:21:34 tick query
+18:21:39 tick query
+18:21:44 tick query
+18:21:49 tick query
+18:21:54 tick query
+18:21:59 tick query
+18:22:04 tick query
+18:22:09 tick query
+18:22:14 tick query
+18:22:19 tick query
+18:22:24 tick query
+18:22:29 tick query
+18:22:34 tick query
+18:22:39 tick query
+18:22:44 tick query
+18:22:49 tick query
+18:22:54 tick query
+18:22:59 tick query
+18:23:04 tick query
+18:23:09 tick query
+18:23:14 tick query
+18:23:19 tick query
+18:23:24 tick query
+18:23:29 tick query
+18:23:34 tick query
+18:23:39 tick query
+18:23:44 tick query
+18:23:49 tick query
+18:23:54 tick query
+18:23:59 tick query
+18:24:04 tick query
+18:24:09 tick query
+18:24:14 tick query
+18:24:19 tick query
+18:24:24 tick query
+18:24:29 tick query
+18:24:34 tick query
+18:24:39 tick query
+18:24:44 tick query
+18:24:49 tick query
+18:24:54 tick query
+18:24:59 tick query
+18:25:04 tick query
+18:25:09 tick query
+18:25:14 tick query
+18:25:19 tick query
+18:25:24 tick query
+18:25:29 tick query
+18:25:34 tick query
+18:25:39 tick query
+18:25:44 tick query
+18:25:49 tick query
+18:25:54 tick query
+18:25:59 tick query
+18:26:04 tick query
+18:26:09 tick query
+18:26:14 tick query
+18:26:19 tick query
+18:26:24 tick query
+18:26:29 tick query
+18:26:34 tick query
+18:26:39 tick query
+18:26:44 tick query
+18:26:49 tick query
+18:26:54 tick query
+18:26:59 tick query
+18:27:04 tick query
+18:27:09 tick query
+18:27:14 tick query
+18:27:19 tick query
+18:27:24 tick query
+18:27:29 tick query
+18:27:34 tick query
+18:27:39 tick query
+18:27:44 tick query
+18:27:49 tick query
+18:27:54 tick query
+18:27:59 tick query
+18:28:04 tick query
+18:28:09 tick query
+18:28:14 tick query
+18:28:19 tick query
+18:28:24 tick query
+18:28:29 tick query
+18:28:34 tick query
+18:28:39 tick query
+18:28:44 tick query
+18:28:49 tick query
+18:28:54 tick query
+18:28:59 tick query
+18:29:04 tick query
+18:29:09 tick query
+18:29:14 tick query
+18:29:19 tick query
+18:29:24 tick query
+18:29:29 tick query
+18:29:34 tick query
+18:29:39 tick query
+18:29:44 tick query
+18:29:49 tick query
+18:29:54 tick query
+18:29:59 tick query
+18:30:04 tick query
+18:30:09 tick query
+18:30:14 tick query
+18:30:19 tick query
+18:30:24 tick query
+18:30:29 tick query
+18:30:34 tick query
+18:30:39 tick query
+18:30:44 tick query
+18:30:49 tick query
+18:30:54 tick query
+18:30:59 tick query
+18:31:04 tick query
+18:31:09 tick query
+18:31:14 tick query
+18:31:14 list
+RESULT nightly 600.0012368719908 13.365
+18:31:17 stop
