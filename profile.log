@@ -1,0 +1,162 @@
+08:53:52 seed
+Trader teleport (0.5, 150.0, 0.5)
+08:53:52 gamemode survival Trader
+08:53:52 effect give Trader minecraft:resistance 999999 255 true
+08:53:52 effect give Trader minecraft:regeneration 999999 255 true
+08:53:52 effect give Trader minecraft:saturation 999999 255 true
+08:53:55 gamemode survival Thief
+08:53:55 effect give Thief minecraft:resistance 999999 255 true
+08:53:55 effect give Thief minecraft:regeneration 999999 255 true
+08:53:55 effect give Thief minecraft:saturation 999999 255 true
+08:53:55 difficulty hard
+08:53:55 tp Trader 0.5 150 0.5
+08:53:55 tp Thief 192.5 150 0.5
+Thief teleport (192.5, 150.0, 0.5)
+Trader teleport (0.5, 150.0, 0.5)
+Thief teleport (192.5, 150.0, 0.5)
+08:54:40 list
+08:54:40 profile start 10m --local
+08:54:40 health
+08:54:45 tick query
+08:54:50 tick query
+08:54:55 tick query
+08:55:00 tick query
+08:55:05 tick query
+08:55:10 tick query
+08:55:15 tick query
+08:55:20 tick query
+08:55:25 tick query
+08:55:30 tick query
+08:55:35 tick query
+08:55:40 tick query
+08:55:40 health
+08:55:40 execute if entity @e[type=!player]
+08:55:45 tick query
+08:55:50 tick query
+08:55:55 tick query
+08:56:00 tick query
+08:56:05 tick query
+08:56:10 tick query
+08:56:15 tick query
+08:56:20 tick query
+08:56:25 tick query
+08:56:30 tick query
+08:56:35 tick query
+08:56:40 tick query
+08:56:40 health
+08:56:40 execute if entity @e[type=!player]
+08:56:45 tick query
+08:56:50 tick query
+08:56:55 tick query
+08:57:00 tick query
+08:57:05 tick query
+08:57:10 tick query
+08:57:15 tick query
+08:57:20 tick query
+08:57:25 tick query
+08:57:30 tick query
+08:57:35 tick query
+08:57:40 tick query
+08:57:40 health
+08:57:40 execute if entity @e[type=!player]
+08:57:45 tick query
+08:57:50 tick query
+08:57:55 tick query
+08:58:00 tick query
+08:58:05 tick query
+08:58:10 tick query
+08:58:15 tick query
+08:58:20 tick query
+08:58:25 tick query
+08:58:30 tick query
+08:58:35 tick query
+08:58:40 tick query
+08:58:40 health
+08:58:40 execute if entity @e[type=!player]
+08:58:45 tick query
+08:58:50 tick query
+08:58:55 tick query
+08:59:00 tick query
+08:59:05 tick query
+08:59:10 tick query
+08:59:15 tick query
+08:59:20 tick query
+08:59:25 tick query
+08:59:30 tick query
+08:59:35 tick query
+08:59:40 tick query
+08:59:40 health
+08:59:40 execute if entity @e[type=!player]
+08:59:45 tick query
+08:59:50 tick query
+08:59:55 tick query
+09:00:00 tick query
+09:00:05 tick query
+09:00:10 tick query
+09:00:15 tick query
+09:00:20 tick query
+09:00:25 tick query
+09:00:30 tick query
+09:00:35 tick query
+09:00:40 tick query
+09:00:40 health
+09:00:40 execute if entity @e[type=!player]
+09:00:45 tick query
+09:00:50 tick query
+09:00:55 tick query
+09:01:00 tick query
+09:01:05 tick query
+09:01:10 tick query
+09:01:15 tick query
+09:01:20 tick query
+09:01:25 tick query
+09:01:30 tick query
+09:01:35 tick query
+09:01:40 tick query
+09:01:40 health
+09:01:40 execute if entity @e[type=!player]
+09:01:45 tick query
+09:01:50 tick query
+09:01:55 tick query
+09:02:00 tick query
+09:02:05 tick query
+09:02:10 tick query
+09:02:15 tick query
+09:02:20 tick query
+09:02:25 tick query
+09:02:30 tick query
+09:02:35 tick query
+09:02:40 tick query
+09:02:40 health
+09:02:40 execute if entity @e[type=!player]
+09:02:45 tick query
+09:02:50 tick query
+09:02:55 tick query
+09:03:00 tick query
+09:03:05 tick query
+09:03:10 tick query
+09:03:15 tick query
+09:03:20 tick query
+09:03:25 tick query
+09:03:30 tick query
+09:03:35 tick query
+09:03:40 tick query
+09:03:40 health
+09:03:40 execute if entity @e[type=!player]
+09:03:45 tick query
+09:03:50 tick query
+09:03:55 tick query
+09:04:00 tick query
+09:04:05 tick query
+09:04:10 tick query
+09:04:15 tick query
+09:04:20 tick query
+09:04:25 tick query
+09:04:30 tick query
+09:04:35 tick query
+09:04:40 tick query
+09:04:40 health
+09:04:40 execute if entity @e[type=!player]
+09:04:40 list
+RESULT profile 600.0020136350067 11.983333333333333
+09:04:48 stop
