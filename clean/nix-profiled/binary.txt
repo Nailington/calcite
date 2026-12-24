@@ -1,0 +1,1 @@
+/nix/store/py187khnzhggwq5nngsvgfwkgasxa1a0-calcite-0-unstable-4b1f8dc/bin/calcite

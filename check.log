@@ -1,0 +1,3 @@
+nix3 CLEAN []
+nightly3 CLEAN []
+nixok=1 nightlyok=1
