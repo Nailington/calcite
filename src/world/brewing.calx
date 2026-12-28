@@ -35,6 +35,8 @@ pub struct BrewingState {
     pub last: List<bool>? = none
     pub hint: String? = none
     pub refused: (i64, u64, Tag)? = none
+    pub idle: bool = false
+    pub active_ok: bool = false
 }
 
 // The input and result compounds are keyed by the stand's bottle slot,
@@ -97,6 +99,8 @@ fn batch_inputs(slots: List<Tag?>) -> Tag {
 pub fn brewing_tick<L: BlockAccess + BlockLevel + DropLevel + RandomSource>(f: Facts, level: mut L, state: u32, x: i32, y: i32, z: i32, kept: own BrewingState, first: bool, watched: bool, decision: BrewDecision?, policy_epoch: u64 = 0) -> BrewingState ! Thrown {
     // A new ticker's block entity was just made or loaded, with nothing kept.
     var keep = if first { BrewingState() } else { kept }
+    keep.idle = false
+    keep.active_ok = false
     let saved = level.block_entity_tag(x, y, z) else return keep
     let Tag.Compound(tags) = saved else return keep
     var brew_time = int_or(tags, "BrewTime", 0)
@@ -205,6 +209,8 @@ pub fn brewing_tick<L: BlockAccess + BlockLevel + DropLevel + RandomSource>(f: F
         level.touch_block_entity(x, y, z)
         try update_output_signal(f, mut level, block, x, y, z)
     }
+    keep.idle = not changed and brew_time <= 0 and keep.refused == none
+    keep.active_ok = brew_time > 1 and not stacks_changed and keep.refused == none and (fuel > 0 or slots[4] == none)
     return try shown_bottles(f, mut level, state, x, y, z, slots, keep)
 }
 

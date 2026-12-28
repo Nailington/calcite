@@ -1,0 +1,55 @@
+/// Times server ticks with 512 idle and 512 actively brewing stands.
+module rig.brewing_bench
+
+import std.crypto.{RsaKey}
+import std.time.{Instant}
+import test.support.hostile.{Rig, WORLDS, answer, load_vanilla_data, one_player, stopped}
+
+fn fill_stands(rig: mut Rig, nbt: str) {
+    for x in 0..16 {
+        for z in 0..32 {
+            rig.console_fast("setblock {x} -60 {z} minecraft:brewing_stand{nbt} replace")
+        }
+    }
+    rig.tick_n(3)
+}
+
+pub fn main() {
+    let v = load_vanilla_data()
+    let rsa = RsaKey.generate(1024)
+    let (made, _) = one_player(v, rsa, "{WORLDS}/brewing_bench", String("A"), true)
+    var rig = made
+    rig.console(String("gamerule spawn_mobs false"))
+    rig.console(String("gamerule random_tick_speed 0"))
+    rig.console(String("tp A 8.5 -58 16.5 0 0"))
+    rig.accept_pending(0)
+    rig.tick_n(10)
+
+    // Case 1: 512 idle brewing stands
+    fill_stands(mut rig, "")
+    var sum_idle = 0i64
+    for _ in 0..100 {
+        let began = unsafe { Instant.now() }
+        rig.now += 50000000
+        rig.server.tick(rig.now)
+        sum_idle += i64.wrap(unsafe { Instant.now() }.nanos_since(began))
+        rig.settle()
+    }
+    println("bench case=idle_512 mean_us={sum_idle / 100000}")
+
+    // Case 2: 512 actively brewing stands (counting down BrewTime 300 -> 200)
+    let active_nbt = #"{Fuel:20b,BrewTime:300s,Items:[{Slot:0b,id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}}},{Slot:1b,id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}}},{Slot:2b,id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}}},{Slot:3b,id:"minecraft:nether_wart",count:1},{Slot:4b,id:"minecraft:blaze_powder",count:1}]}"#
+    fill_stands(mut rig, active_nbt)
+    println("sample_be={answer(mut rig, String("data get block 0 -60 0 BrewTime"))}")
+    var sum_active = 0i64
+    for _ in 0..100 {
+        let began = unsafe { Instant.now() }
+        rig.now += 50000000
+        rig.server.tick(rig.now)
+        sum_active += i64.wrap(unsafe { Instant.now() }.nanos_since(began))
+        rig.settle()
+    }
+    println("bench case=active_512 mean_us={sum_active / 100000}")
+
+    stopped(mut rig)
+}

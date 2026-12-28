@@ -1,0 +1,131 @@
+/// Fast-path active countdown and idle-ticker sleep for brewing stands preserve vanilla
+/// completion, comparator signals, mid-brew invalidation, zero-fuel final brews, and `/reload`.
+module test.brewing_fast
+
+import pack.repository.{Setup as PackSetup}
+import std.crypto.{RsaKey}
+import std.env.{variable}
+import std.fs.{is_dir, make_dir_all, remove_dir_all, temp_dir, write_text}
+import std.path.{join}
+import storage.level.{DataPacks, LevelData, VANILLA_FEATURES}
+import storage.symlinks.{AllowList}
+import test.support.hostile.{Rig, WORLDS, answer, load_vanilla_data, one_player, stopped}
+import world.modes.{Difficulty, GameType}
+
+const MCMETA: str = #"{"pack":{"description":"brewing fast","min_format":129,"max_format":129}}"#
+
+fn brew_time(rig: mut Rig, x: i32, y: i32, z: i32) -> String {
+    return answer(mut rig, "data get block {x} {y} {z} BrewTime")
+}
+
+pub fn main() {
+    let packs = join(variable("TMPDIR") ?? temp_dir()!, "calcite-brewing-fast-packs")
+    if is_dir(packs.copy()) {
+        remove_dir_all(packs.copy())!
+    }
+    let root = join(packs.copy(), "on")
+    make_dir_all(root.copy())!
+    write_text(join(root, "pack.mcmeta"), String(MCMETA))!
+    var v = load_vanilla_data()
+    v.world.packs_setup = some(PackSetup { datapacks: packs.copy(), make: false, safe: false, init: true, features: VANILLA_FEATURES, config: DataPacks { enabled: [String("vanilla")], disabled: [] } })
+    v.world.allow = some(AllowList.nothing())
+    let rsa = RsaKey.generate(1024)
+    let (made, _) = one_player(v, rsa, "{WORLDS}/brewing_fast", String("A"), true)
+    var rig = made
+    var data = LevelData.new_world(String("brewfast"), GameType.Creative, Difficulty.Normal, false, DataPacks { enabled: [String("vanilla")], disabled: [] }, VANILLA_FEATURES)
+    data.time = i64(rig.game_time())
+    rig.server.set_level(some(data), String("brewfast"), String("calcite"))
+    rig.server.find_packs_at_start()
+    rig.console(String("gamerule spawn_mobs false"))
+    rig.console(String("gamerule random_tick_speed 0"))
+    rig.console(String("tp A 0.5 -58 0.5 0 0"))
+    rig.accept_pending(0)
+    rig.tick_n(5)
+
+    // 1. Active brewing fast path + full completion + adjacent comparator.
+    let active_nbt = #"{Fuel:20b,BrewTime:60s,Items:[{Slot:0b,id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}}},{Slot:1b,id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}}},{Slot:2b,id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}}},{Slot:3b,id:"minecraft:nether_wart",count:1},{Slot:4b,id:"minecraft:blaze_powder",count:1}]}"#
+    rig.console("setblock 0 -60 0 minecraft:brewing_stand{active_nbt} replace")
+    rig.console(String("setblock 1 -60 0 minecraft:comparator[facing=west] replace"))
+    let hits_before = rig.server.brewing_fast_hits(0)
+    rig.tick_n(50)
+    let hits_mid = rig.server.brewing_fast_hits(0)
+    assert(hits_mid - hits_before >= 45, "expected brewing fast path during countdown, got {hits_mid - hits_before}")
+    let bt_mid = brew_time(mut rig, 0, -60, 0)
+    assert(bt_mid.contains("block data: 10"), "expected BrewTime 10 after 50 ticks, got: {bt_mid}")
+    let comp_mid = answer(mut rig, String("execute if block 1 -60 0 minecraft:comparator[powered=true]"))
+    assert(comp_mid.contains("Test passed"), "expected comparator powered while brewing: {comp_mid}")
+
+    // Finish the brew and verify awkward potions were created and reagent consumed.
+    rig.tick_n(12)
+    let bt_done = brew_time(mut rig, 0, -60, 0)
+    assert(bt_done.contains("block data: 0"), "expected BrewTime 0 after completion, got: {bt_done}")
+    let items_done = answer(mut rig, String("data get block 0 -60 0 Items"))
+    assert(items_done.contains("minecraft:awkward"), "expected awkward potions after brew: {items_done}")
+    assert(not items_done.contains("minecraft:nether_wart"), "expected nether wart consumed: {items_done}")
+
+    // After completion with no reagent left, the stand should park in `idle_tickers`.
+    rig.tick_n(2)
+    assert(rig.server.is_idle_ticker(0, 0, -60, 0), "expected completed stand to sleep in idle_tickers")
+
+    // 2. Idle brewing stand sleeps and wakes immediately when items are inserted.
+    rig.console(String("setblock 3 -60 0 minecraft:brewing_stand replace"))
+    rig.tick_n(3)
+    assert(rig.server.is_idle_ticker(0, 3, -60, 0), "expected empty brewing stand to sleep in idle_tickers")
+    rig.console("data merge block 3 -60 0 {active_nbt}")
+    assert(not rig.server.is_idle_ticker(0, 3, -60, 0), "expected data merge to wake idle brewing stand")
+    rig.tick_n(5)
+    let bt_woke = brew_time(mut rig, 3, -60, 0)
+    assert(bt_woke.contains("block data: 55"), "expected woken stand to count down to 55, got: {bt_woke}")
+
+    // 3. Mid-brew ingredient removal invalidates `brewing_active_valid` and resets BrewTime to 0.
+    rig.console(String("item replace block 3 -60 0 container.3 with minecraft:air"))
+    rig.tick_n(2)
+    let bt_removed = brew_time(mut rig, 3, -60, 0)
+    assert(bt_removed.contains("block data: 0"), "expected BrewTime 0 after removing ingredient, got: {bt_removed}")
+
+    // 4. Mid-brew swap to unbrewable ingredient resets BrewTime to 0.
+    rig.console("setblock 5 -60 0 minecraft:brewing_stand{active_nbt} replace")
+    rig.tick_n(10)
+    rig.console(String("item replace block 5 -60 0 container.3 with minecraft:cobblestone 1"))
+    rig.tick_n(2)
+    let bt_swapped = brew_time(mut rig, 5, -60, 0)
+    assert(bt_swapped.contains("block data: 0"), "expected BrewTime 0 after swapping to cobblestone, got: {bt_swapped}")
+
+    // 4b. Idle stand with Fuel=0 sleeps, then wakes when blaze powder is inserted.
+    let no_fuel_nbt = #"{Fuel:0b,BrewTime:0s,Items:[{Slot:0b,id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}}},{Slot:3b,id:"minecraft:nether_wart",count:1}]}"#
+    rig.console("setblock 11 -60 0 minecraft:brewing_stand{no_fuel_nbt} replace")
+    rig.tick_n(3)
+    assert(rig.server.is_idle_ticker(0, 11, -60, 0), "expected unfueled stand to sleep in idle_tickers")
+    rig.console(String("item replace block 11 -60 0 container.4 with minecraft:blaze_powder 1"))
+    rig.tick_n(2)
+    let bt_fueled = brew_time(mut rig, 11, -60, 0)
+    assert(not bt_fueled.contains("block data: 0"), "expected stand to wake and start brewing after fuel inserted, got: {bt_fueled}")
+
+    // 5. Final brew with Fuel=1 and empty fuel slot (Fuel drops to 0, still completes via fast path).
+    let last_fuel_nbt = #"{Fuel:1b,BrewTime:0s,Items:[{Slot:0b,id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}}},{Slot:3b,id:"minecraft:nether_wart",count:1}]}"#
+    rig.console("setblock 7 -60 0 minecraft:brewing_stand{last_fuel_nbt} replace")
+    let hits_f0 = rig.server.brewing_fast_hits(0)
+    rig.tick_n(20)
+    let hits_f1 = rig.server.brewing_fast_hits(0)
+    assert(hits_f1 - hits_f0 >= 15, "expected zero-fuel final brew to use fast path, got {hits_f1 - hits_f0}")
+    rig.tick_n(385)
+    let items_f = answer(mut rig, String("data get block 7 -60 0 Items"))
+    assert(items_f.contains("minecraft:awkward"), "expected zero-fuel final brew to complete: {items_f}")
+
+    // 6. `/reload` clears `brewing_active_valid` (and `idle_tickers`), forcing a full recipe
+    // re-check on the reload tick before resuming the fast path on the next tick.
+    rig.console("setblock 9 -60 0 minecraft:brewing_stand{active_nbt} replace")
+    rig.tick_n(5)
+    let hits_pre_reload = rig.server.brewing_fast_hits(0)
+    rig.console(String("reload"))
+    rig.tick()
+    let hits_after_reload_tick = rig.server.brewing_fast_hits(0)
+    assert(hits_after_reload_tick == hits_pre_reload, "expected reload to clear brewing_active_valid for the first tick after reload")
+    rig.tick()
+    let hits_post_reload = rig.server.brewing_fast_hits(0)
+    assert(hits_post_reload == hits_pre_reload + 1, "expected fast path to resume on the second tick after reload")
+
+    stopped(mut rig)
+    remove_dir_all(packs)!
+    println("ok")
+}

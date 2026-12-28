@@ -4844,6 +4844,8 @@ pub struct Level {
     idle_excluded: OpenHashMap<i64, usize> = OpenHashMap<i64, usize>()
     current_ticker_pos: usize = 0
     furnace_cooking_valid: OpenHashMap<i64, i64> = OpenHashMap<i64, i64>()
+    brewing_active_valid: OpenHashMap<i64, i64> = OpenHashMap<i64, i64>()
+    pub brewing_fast_hits: u64 = 0
     wire_ok_pos: List<i64> = List<i64>()
     wire_ok_edits: List<u64> = List<u64>()
     wire_ok_rev: List<u64> = List<u64>()
@@ -17668,6 +17670,10 @@ impl Level {
         }
     }
 
+    pub fn is_idle_ticker(self, pos: BlockPos) -> bool {
+        return self.idle_tickers.contains(pos.pack())
+    }
+
     fn wake_idle_ticker(mut self, p: i64) {
         if not self.resting.is_empty() {
             _ = self.resting.remove(p)
@@ -17709,6 +17715,9 @@ impl Level {
         self.wake_idle_ticker(p)
         if not self.furnace_cooking_valid.is_empty() {
             _ = self.furnace_cooking_valid.remove(p)
+        }
+        if not self.brewing_active_valid.is_empty() {
+            _ = self.brewing_active_valid.remove(p)
         }
         if not self.hopper_sleep.is_empty() {
             self.wake_hopper_dependents(p)
@@ -18738,6 +18747,10 @@ impl Level {
         self.clear_hopper_sleep()
         self.cooking_examples.clear()
         self.furnace_cooking_valid.clear()
+        self.brewing_active_valid.clear()
+        self.idle_tickers.clear()
+        self.idle_excluded.clear()
+        self.active_tickers_valid = false
         self.simple_drop_cache.clear()
         self.simple_drop_ok.clear()
         self.simple_drop_epoch = -1
@@ -18799,6 +18812,44 @@ impl Level {
             return false
         }
         self.mark_terrain_dirty(k)
+        return true
+    }
+
+    fn advance_brewing_fast(mut self, f: Facts, state: u32, pos: BlockPos) -> bool {
+        let p = pos.pack()
+        let cur_epoch = if let loot = self.world_loot() { loot.value.epoch } else { return false }
+        let valid_epoch = self.brewing_active_valid.get(p) else return false
+        if valid_epoch != cur_epoch {
+            return false
+        }
+        let k = pos.chunk().pack()
+        var ok_fast = false
+        if let chunk = mut self.columns.block_entities.find(k) {
+            if let Tag.Compound(tags) = mut chunk.find(pos) {
+                let bt = if let Tag.Int(v) = tags.find("BrewTime") { v } else { 0 }
+                if bt > 1 {
+                    if let Tag.Int(bv) = mut tags.find("BrewTime") { bv -= 1 }
+                    ok_fast = true
+                }
+            }
+        }
+        if not ok_fast {
+            _ = self.brewing_active_valid.remove(p)
+            return false
+        }
+        if self.changes.data {
+            self.note_data(p)
+        }
+        self.mark_terrain_be_at(k, pos)
+        self.touch_block_entity(pos.x, pos.y, pos.z)
+        match update_output_signal(f, mut self, f.block(state), pos.x, pos.y, pos.z) {
+            ok => {},
+            err(thrown) => {
+                _ = self.brewing_active_valid.remove(p)
+                self.report(thrown.message)
+            },
+        }
+        self.brewing_fast_hits += 1
         return true
     }
 
@@ -19516,6 +19567,16 @@ impl Level {
                 return some((t.pos.x, t.pos.y, t.pos.z))
             }
             if ticker == BREWING_TICKER {
+                if not t.first and not self.profile_be and self.advance_brewing_fast(f, state, t.pos) {
+                    self.be_done(be_t0, t.kind, t.pos)
+                    if self.hearing_waits() {
+                        _ = self.brewing_active_valid.remove(p)
+                        self.stopped_for_drops = false
+                        self.ticker_at = i
+                        return some((t.pos.x, t.pos.y, t.pos.z))
+                    }
+                    continue
+                }
                 let before = if self.watch_brews or self.watch_brew_starts {
                     self.block_entity_int(t.pos.x, t.pos.y, t.pos.z, "BrewTime") ?? 0
                 } else {
@@ -19530,19 +19591,45 @@ impl Level {
                     }
                 }
                 let had = self.dropped.len()
+                let lines_before = self.lines.len()
                 // `BrewingStandBlockEntity.serverTick` (CAL-337), apart as a furnace's is.
                 let brewed = self.brewing.remove(p) ?? BrewingState()
                 let watched = self.watch_brews
                 let policy = self.brew_policy_epoch
+                var brew_ok = true
+                var brew_idle = false
+                var brew_active_ok = false
                 match brewing_tick(f, mut self, state, t.pos.x, t.pos.y, t.pos.z, brewed, t.first, watched, none, policy) {
-                    ok(after) => self.brewing.insert(p, after),
-                    err(thrown) => self.report(thrown.message),
+                    ok(after) => {
+                        brew_idle = after.idle
+                        brew_active_ok = after.active_ok
+                        self.brewing.insert(p, after)
+                    },
+                    err(thrown) => {
+                        brew_ok = false
+                        self.report(thrown.message)
+                    },
                 }
                 // A newly charged stand has computed the actual cook time,
                 // including this fuel's speed and any loot-context draws.
                 if self.watch_brew_starts and before <= 0 and (self.block_entity_int(t.pos.x, t.pos.y, t.pos.z, "BrewTime") ?? 0) > 0 {
                     let offer = self.brew_offer_at(t.pos, false, false)
                     self.started_brew = offer
+                }
+                if brew_ok and not self.profile_be and self.lines.len() == lines_before and self.dropped.len() == had and not self.hearing_waits() and self.started_brew == none {
+                    if brew_idle {
+                        self.idle_tickers.insert(p)
+                        self.active_tickers_valid = false
+                        _ = self.brewing_active_valid.remove(p)
+                    } else if brew_active_ok {
+                        if let loot = self.world_loot() {
+                            self.brewing_active_valid.insert(p, loot.value.epoch)
+                        }
+                    } else {
+                        _ = self.brewing_active_valid.remove(p)
+                    }
+                } else {
+                    _ = self.brewing_active_valid.remove(p)
                 }
                 self.be_done(be_t0, t.kind, t.pos)
                 // Crafting remainder items dropped by brewing spawn synchronously before later
@@ -40637,7 +40724,7 @@ fn mask_set(bits: mut List<u8>, i: i32) {
 
 impl Level {
     fn set_plain_falling_block_fast(mut self, f: Facts, x: i32, y: i32, z: i32, li: usize, k: i64, state: u32, self_delay: i32) -> bool {
-        if not self.idle_tickers.is_empty() or not self.resting.is_empty() or not self.furnace_cooking_valid.is_empty() or not self.hopper_cool_until.is_empty() {
+        if not self.idle_tickers.is_empty() or not self.resting.is_empty() or not self.furnace_cooking_valid.is_empty() or not self.brewing_active_valid.is_empty() or not self.hopper_cool_until.is_empty() {
             self.note_pos_mutated(BlockPos { x: x, y: y, z: z }.pack())
         }
         let t = self.table.take() else return false
