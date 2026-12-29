@@ -36670,12 +36670,10 @@ impl Entities {
     }
 
     fn merge_orbs(mut self, id: i32, found: List<i32>) {
+        var into = self.lend_orb(id) else return
         for other in found {
-            var into = self.lend_orb(id) else return
-            var from = self.lend_orb(other) else {
-                self.give_back_orb(into)
-                continue
-            }
+            if other == id { continue }
+            var from = self.lend_orb(other) else continue
             let (mine, more) = (orb_worth(into), orb_worth(from))
             if self.orb_combine and mine > 0 and more > 0 and mine + more <= MOST_ORB_VALUE {
                 into.value = i32.wrap(mine + more)
@@ -36687,14 +36685,13 @@ impl Entities {
                 into.take_in(mut from)
             } else {
                 // It has taken in others since it looked, and there's no room for this one.
-                self.give_back_orb(into)
                 self.give_back_orb(from)
                 continue
             }
-            self.give_back_orb(into)
             self.give_back_orb(from)
             self.remove(other)
         }
+        self.give_back_orb(into)
     }
 
     /// The `tick` callbacks the turns asked for since they were last taken, in order (CAL-2160).
