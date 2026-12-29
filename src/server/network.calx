@@ -150603,6 +150603,29 @@ impl Network {
     // `compareNbt` compares, lists partly, its data as `saveWithoutId` writes it,
     // `entity_tag_to_compare`. A player's game mode, advancements and level it hasn't.
     fn entity_selects(mut self, dim: usize, es: LevelEntities, s: Selector, p: Picking, x: f64, y: f64, z: f64, preds: mut Map<String, PreparedSelectorPred>, told: mut List<(usize, String, bool)>) -> bool {
+        var has_pred = false
+        for t in s.tests {
+            if let Test.Predicate(_, _) = t {
+                has_pred = true
+                break
+            }
+        }
+        if not has_pred {
+            if let d = s.distance {
+                let dx = p.x - x
+                let dy = p.y - y
+                let dz = p.z - z
+                if not d.matches_sqr(dx * dx + dy * dy + dz * dz) {
+                    return false
+                }
+            }
+            if let area = s.area() {
+                let (x0, y0, z0, x1, y1, z1) = area
+                if not p.bounds.intersects(x0 + x, y0 + y, z0 + z, x1 + x, y1 + y, z1 + z) {
+                    return false
+                }
+            }
+        }
         for (i, t) in s.tests.enumerate() {
             let passes = match t {
                 Test.Predicate(id, inverted) => {
